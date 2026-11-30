@@ -63,7 +63,7 @@ test.describe('every page', () => {
     const sm = await (await request.get('/sitemap.xml')).text();
     expect(sm).toContain('https://ownzoscale.com/services/ai-ads/');
     expect(sm).not.toContain('thank-you');
-    expect((sm.match(/<loc>/g) || []).length).toBe(14);
+    expect((sm.match(/<loc>/g) || []).length).toBe(17);
     expect(sm).toContain('/book-a-consultation/');
     expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://ownzoscale.com/sitemap.xml');
   });
@@ -82,8 +82,16 @@ test.describe('header and footer', () => {
       await btn.click();
       await expect(btn).toHaveAttribute('aria-expanded', 'true');
       await expect(panel).toBeInViewport();
-      await expect(panel.locator('.m-card')).toHaveCount(5);
       await expect(panel.getByRole('button', { name: 'Close menu' })).toBeFocused();
+      // service cards stay folded until the arrow is tapped
+      const tog = panel.locator('.m-tog');
+      await expect(panel.locator('.m-cards')).toBeHidden();
+      await tog.click();
+      await expect(tog).toHaveAttribute('aria-expanded', 'true');
+      await expect(panel.locator('.m-card')).toHaveCount(5);
+      await expect(panel.locator('.m-card').first()).toBeVisible();
+      await tog.click();
+      await expect(panel.locator('.m-cards')).toBeHidden();
       await page.keyboard.press('Escape');
       await expect(panel).toBeHidden();
       await expect(btn).toHaveAttribute('aria-expanded', 'false');
@@ -91,6 +99,7 @@ test.describe('header and footer', () => {
       await page.locator('.m-dim').click({ position: { x: 10, y: 300 } });
       await expect(panel).toBeHidden();
       await btn.click();
+      await panel.locator('.m-tog').click();
       await panel.getByRole('link', { name: /Lead Generation/ }).click();
       await expect(page).toHaveURL(/\/services\/lead-generation/);
       // fully visible on a short inner page too (it used to get cut off)
@@ -194,9 +203,25 @@ test.describe('page features', () => {
     await expect(page.locator('#f-details')).toHaveValue(/Lead Booking System/);
   });
 
-  test('Work page shows the honest empty state', async ({ page }) => {
+  test('Work page lists the ads and each opens with video and screenshots', async ({ page }) => {
     await page.goto('/work/');
-    await expect(page.getByRole('heading', { name: 'Our first projects are on their way.' })).toBeVisible();
+    const cards = page.locator('.wk');
+    await expect(cards).toHaveCount(3);
+    await page.getByRole('button', { name: 'Video Editing' }).click();
+    await expect(page.locator('.wk:visible')).toHaveCount(0);
+    await page.getByRole('button', { name: 'AI Ads' }).click();
+    await expect(page.locator('.wk:visible')).toHaveCount(3);
+    await cards.filter({ hasText: 'Gold Ring' }).click();
+    await expect(page).toHaveURL(/\/work\/gold-ring-ad/);
+    const video = page.locator('video');
+    await expect(video).toBeVisible();
+    const ok = await video.evaluate(async (v) => (await fetch(v.currentSrc || v.src, { method: 'HEAD' })).ok);
+    expect(ok).toBe(true);
+    await expect(page.locator('.wk-shots figure')).toHaveCount(10);
+    await expect(page.locator('.wk-shots figcaption b').first()).toHaveText('0:01');
+    await expect(page.getByRole('heading', { name: 'What makes it work' })).toBeVisible();
+    // no client or concept label on these
+    await expect(page.getByText(/Client project|Concept project/)).toHaveCount(0);
   });
 
   test('How-it-works steps fill in as you scroll', async ({ page }) => {

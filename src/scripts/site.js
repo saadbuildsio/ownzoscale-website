@@ -23,6 +23,8 @@ if (menuBtn && panel) {
   const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
   menuBtn.addEventListener('click', () => setOpen(!isOpen()));
   document.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+  const tog = document.querySelector('.m-tog'), cards = document.getElementById('m-cards');
+  tog?.addEventListener('click', () => { const open = tog.getAttribute('aria-expanded') !== 'true'; tog.setAttribute('aria-expanded', String(open)); tog.setAttribute('aria-label', open ? 'Hide services' : 'Show services'); cards.hidden = !open; });
   document.addEventListener('keydown', (e) => {
     if (!isOpen()) return;
     if (e.key === 'Escape') setOpen(false);
