@@ -23,9 +23,9 @@ export const pricing: PriceSet[] = [
   {
     service: 'short-form-video-editing', label: 'Video Editing',
     tiers: [
-      { id: 'starter', name: 'Starter', price: '$500', per: '/month', bestFor: 'Posting a few times a week', includes: ['10 edited short videos', 'Captions', 'Basic transitions and music', 'Formats for Reels, TikTok and Shorts'] },
-      { id: 'growth', name: 'Growth', price: '$1,000', per: '/month', bestFor: 'Posting most days', recommended: true, includes: ['20 edited short videos', 'Captions and subtitles', 'Motion graphics and sound design', 'Hook-first editing', 'Formats for every platform'] },
-      { id: 'pro', name: 'Pro', price: '$1,800', per: '/month', bestFor: 'Daily posting across platforms', includes: ['30 edited short videos', 'Everything in Growth', 'Thumbnail or cover for each video', 'Priority turnaround'] },
+      { id: 'starter', name: 'Starter', price: 'from $149', per: '/month', bestFor: 'For staying consistent, about 2 posts a week.', includes: ['8 edited short videos per month', 'Up to 60 seconds each', 'Dynamic captions', '1 hook version per video', 'Clean cuts, sound effects and colour correction', 'Formats for Reels, TikTok and Shorts', '2 revision rounds per video', 'Delivery in 2 to 3 days per batch'] },
+      { id: 'growth', name: 'Growth', price: 'from $279', per: '/month', bestFor: 'For serious growth, about 4 posts a week.', recommended: true, includes: ['16 edited short videos per month', 'Up to 60 seconds each', 'Dynamic captions', '2 hook versions per video', 'B-roll, motion graphics and sound design', 'Formats for every platform', '3 revision rounds per video', 'Faster delivery: 1 to 2 days per batch'] },
+      { id: 'pro', name: 'Pro', price: 'custom', discuss: true, bestFor: 'For daily posting and brands on many platforms.', includes: ['30+ edited short videos per month', 'Custom video lengths', 'Multiple hooks for A/B testing', 'Full custom branding and animations', 'Thumbnail or cover for each video', 'Priority and rush delivery', 'Custom number of revisions'] },
     ],
     note: 'One-off edits are available by quote.',
   },
