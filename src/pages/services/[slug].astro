@@ -7,14 +7,14 @@ import SectionHead from '../../components/SectionHead.astro';
 import PricingTiers from '../../components/PricingTiers.astro';
 import { servicePages } from '../../data/serviceContent';
 import { services } from '../../data/services';
-import { priceFor } from '../../data/pricing';
+import { pricesFor } from '../../data/pricing';
 
 export function getStaticPaths() {
   return servicePages.map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
 }
 const { page: p } = Astro.props;
 const svc = services.find((s) => s.slug === p.slug)!;
-const prices = priceFor(p.slug);
+const priceSets = pricesFor(p.slug);
 const svcByslug = (slug: string) => services.find((s) => s.slug === slug)!;
 const faqLd = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -96,8 +96,8 @@ const serviceLd = {
   )}
 
   <section class="sec" id="pricing" style="background:var(--mist)"><div class="wrap">
-    <SectionHead title="Pricing" text="Clear starting prices. You get a fixed quote before any work begins." />
-    <PricingTiers set={prices} />
+    <SectionHead title="Packages" text="Pick a starting point. Tell us what you need and we'll send a clear, fixed quote before any work begins." />
+    {priceSets.map((set) => <>{priceSets.length > 1 && <h3 class="psub">{set.title}</h3>}<PricingTiers set={set} /></>)}
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -112,5 +112,5 @@ const serviceLd = {
     ); })}</div>
   </div></section>
 
-  <CTABox title={p.cta.heading} text={p.cta.text} primary={p.cta.primary} secondary={{ label: 'View Pricing', href: '/pricing' }} />
+  <CTABox title={p.cta.heading} text={p.cta.text} primary={p.cta.primary} secondary={{ label: 'View Packages', href: '/pricing' }} />
 </BaseLayout>

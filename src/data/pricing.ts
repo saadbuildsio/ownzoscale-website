@@ -1,14 +1,23 @@
-// Draft prices (USD). Saad will change these. Middle tier is always "Recommended".
-export type Tier = { id: string; name: string; price: string; per?: string; bestFor: string; includes: string[]; recommended?: boolean };
-export type PriceSet = { service: string; label: string; tiers: Tier[]; note?: string };
+// Packages shown on the website WITHOUT prices (quotes are sent privately).
+// `price` is kept for internal reference only and is never rendered. Middle tier is always "Recommended".
+export type Tier = { id: string; name: string; price: string; per?: string; bestFor: string; includes: string[]; recommended?: boolean; discuss?: boolean };
+export type PriceSet = { id?: string; service: string; label: string; title?: string; tiers: Tier[]; note?: string };
 
 export const pricing: PriceSet[] = [
   {
-    service: 'ai-ads', label: 'AI Ads',
+    id: 'ai-ads', service: 'ai-ads', label: 'AI Video Ads', title: 'AI Video Ads',
     tiers: [
-      { id: 'single-ad', name: 'Single Ad', price: '$500', bestFor: 'One strong ad for a product or offer', includes: ['1 AI video ad (15–30 sec)', '1 creative concept', 'Vertical and square formats', 'Up to 2 revision rounds'] },
-      { id: 'ad-pack', name: 'Ad Pack', price: '$1,500', bestFor: 'Brands running ads that need variety', recommended: true, includes: ['4 AI video ads (product commercial and UGC-style mix)', '2 opening hooks per ad', 'All main formats (9:16, 1:1, 4:5)', 'Up to 2 revision rounds per ad'] },
-      { id: 'brand-campaign', name: 'Brand Campaign', price: '$3,000', bestFor: 'Launches and big brand moments', includes: ['1 cinematic brand commercial (30–60 sec)', '3 short cut-downs', '10 AI product photos', 'All formats', 'Up to 2 revision rounds'] },
+      { id: 'starter', name: 'Starter', price: 'from $149', bestFor: 'For businesses that need one professional ad to promote a product or service.', includes: ['1 AI video ad', 'Up to 15 seconds (longer lengths available)', '1 creative concept', 'Up to 4 professionally generated scenes', 'Script polishing (you share the idea or script, we refine it)', 'Professional editing and sound design', 'Music and captions where suitable', '1 format of your choice (9:16, 1:1, 4:5 or 16:9)', '2 revision rounds', 'Full commercial usage rights and ownership'] },
+      { id: 'growth', name: 'Growth', price: 'from $349', bestFor: 'For brands that want several ads to promote their products and try different advertising angles.', recommended: true, includes: ['3 unique AI video ads', 'Up to 20 seconds each', '3 different creative concepts or advertising angles', 'Script written by our team, or use your own', 'Your real product built in, using your product photos', 'Professional editing, sound design and music', 'Captions and a clear call to action', '2 formats per video', '2 revision rounds per video', 'Full commercial usage rights and ownership'] },
+      { id: 'pro', name: 'Pro', price: 'custom', discuss: true, bestFor: 'For brands that need fully custom ad production.', includes: ['Custom number of ads and video lengths', 'Premium cinematic or UGC-style production', 'Full script development by our team, or your own script', 'Custom storytelling and storyboards', 'Multiple hooks and creative variations', 'Custom characters and voiceover language', 'Music and sound design', 'Custom number of revisions', 'Full commercial usage rights and ownership'] },
+    ],
+  },
+  {
+    id: 'static-ads', service: 'ai-ads', label: 'Static & Carousel Ads', title: 'Static & Carousel Ads',
+    tiers: [
+      { id: 'static-starter', name: 'Starter', price: 'from $59', bestFor: 'For brands that need ready-to-post image ads.', includes: ['3 static image ads (1 product or offer)', 'AI product visuals in any setting', 'Ad headline and short text on the image', '1 format of your choice (1:1, 4:5 or 9:16)', '2 revision rounds', 'Full commercial usage rights'] },
+      { id: 'static-growth', name: 'Growth', price: 'from $149', bestFor: 'For brands that want variety for feed and stories.', recommended: true, includes: ['6 static image ads (up to 3 products or angles)', '1 carousel ad (up to 5 slides)', '2 formats per design', 'Ad headlines and text written by our team', '2 revision rounds', 'Full commercial usage rights'] },
+      { id: 'static-pro', name: 'Pro', price: 'custom', discuss: true, bestFor: 'For brands that need a full image campaign.', includes: ['Custom number of designs', 'Full campaign set across formats', 'Brand style kit for future ads', 'AI product photos for your store', 'Custom number of revisions'] },
     ],
   },
   {
@@ -48,3 +57,5 @@ export const pricing: PriceSet[] = [
   },
 ];
 export const priceFor = (slug: string) => pricing.find((p) => p.service === slug)!;
+export const pricesFor = (slug: string) => pricing.filter((p) => p.service === slug);
+export const setId = (p: PriceSet) => p.id || p.service;

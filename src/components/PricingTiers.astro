@@ -10,11 +10,13 @@ const { set } = Astro.props;
       {t.recommended && <span class="badge">Recommended</span>}
       <h3>{t.name}</h3>
       <p class="for">{t.bestFor}</p>
-      <div class="price">{t.price.startsWith('$') ? <><small>From</small>{t.price}{t.per && <small class="per">{t.per}</small>}</> : t.price}</div>
+      <div class="price q">{t.discuss ? "Let's discuss" : 'Custom quote'}</div>
       <ul>{t.includes.map((x) => <li><Icon name="check" /><span>{x}</span></li>)}</ul>
-      <a class:list={['btn', t.recommended ? 'btn-p' : 'btn-s']} href={`/contact?service=${set.service}&tier=${t.id}`} data-track="discuss_project_click">Get Started</a>
+      {t.discuss
+        ? <a class="btn btn-s" href="/book-a-consultation" data-track="consultation_click">Book a Consultation</a>
+        : <a class:list={['btn', t.recommended ? 'btn-p' : 'btn-s']} href={`/contact?service=${set.service}&tier=${t.id}`} data-track="discuss_project_click">Get a Quote</a>}
     </div>
   ))}
 </div>
 {set.note && <p class="draft">{set.note}</p>}
-<p class="draft">All prices in USD. You get a fixed quote before any work begins.</p>
+<p class="draft">Tell us what you need and we'll send a clear, fixed quote, usually within 24 hours.</p>

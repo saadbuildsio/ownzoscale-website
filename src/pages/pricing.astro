@@ -4,31 +4,31 @@ import Icon from '../components/Icon.astro';
 import CTABox from '../components/CTABox.astro';
 import SectionHead from '../components/SectionHead.astro';
 import PricingTiers from '../components/PricingTiers.astro';
-import { pricing } from '../data/pricing';
+import { pricing, setId } from '../data/pricing';
 import { services } from '../data/services';
 import { terms } from '../data/site';
-const nameOf = (slug: string) => services.find((s) => s.slug === slug)!.name;
+const nameOf = (p: { service: string; title?: string }) => p.title || services.find((s) => s.slug === p.service)!.name;
 const faqs: [string, string][] = [
-  ['Why do prices say "From"?', 'Every business is different. The price shows where each option starts; your quote is based on exactly what you need.'],
+  ['Why don\'t you list prices?', 'Every business is different. We quote based on exactly what you need, so you never pay for things you don\'t use. You get a clear, fixed quote, usually within 24 hours.'],
   ['Can I combine services?', "Yes. Tell us your goal and we'll put together a single quote."],
   ['How do payments work?', terms.payment],
   ['Can I cancel a monthly plan?', terms.cancellation],
 ];
 ---
-<BaseLayout title="Pricing | OwnzoScale" description="Clear starting prices for AI ads, short-form video editing, AI automation, lead generation and website development. Fixed quotes before any work starts.">
+<BaseLayout title="Packages & Pricing | OwnzoScale" description="Packages for AI video ads, static ads, short-form video editing, AI automation, lead generation and websites. Tell us what you need and get a fixed quote before any work starts.">
   <div slot="hero" class="wrap page-hero">
     <span class="pill">Pricing</span>
-    <h1>Clear prices. <em>No surprises.</em></h1>
-    <p class="sub">Every service has three options so you can start where it makes sense. Prices are in USD and show where each option starts. After a quick chat, you get a fixed quote before any work begins.</p>
+    <h1>Clear packages. <em>Fixed quotes.</em></h1>
+    <p class="sub">Every service has three options so you can start where it makes sense. Tell us what you need and we'll send a clear, fixed quote, usually within 24 hours. No surprises, no hidden costs.</p>
   </div>
 
   <section class="sec" style="background:var(--mist)"><div class="wrap">
     <div class="ptabs" role="tablist" aria-label="Choose a service">
-      {pricing.map((p, i) => <a role="tab" href={`#${p.service}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={p.service}>{p.label}</a>)}
+      {pricing.map((p, i) => <a role="tab" href={`#${setId(p)}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={setId(p)}>{p.label}</a>)}
     </div>
     {pricing.map((p) => (
-      <div class="ppanel" id={p.service} role="tabpanel">
-        <div class="ppanel-head"><h2>{nameOf(p.service)}</h2><a href={`/services/${p.service}`}>See what's included <Icon name="arrow" /></a></div>
+      <div class="ppanel" id={setId(p)} role="tabpanel">
+        <div class="ppanel-head"><h2>{nameOf(p)}</h2><a href={`/services/${p.service}`}>See what's included <Icon name="arrow" /></a></div>
         <PricingTiers set={p} />
       </div>
     ))}
@@ -36,7 +36,7 @@ const faqs: [string, string][] = [
 
   <section class="sec"><div class="wrap two">
     <div>
-      <h2>What affects the price</h2>
+      <h2>What affects your quote</h2>
       <p>The number of deliverables, the complexity of the work, how fast you need it, and whether you combine services. Combining services often costs less than hiring them separately.</p>
     </div>
     <div class="lb cc"><h3>Good to know</h3><ul>

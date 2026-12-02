@@ -219,3 +219,6 @@
 .wk-why li svg{width:18px;height:18px;color:var(--cobalt);flex:none;margin-top:4px}
 @media (max-width:860px){.wk-show{grid-template-columns:1fr;gap:28px}.wk-player{position:static;max-width:360px;margin:0 auto;width:100%}.wk-shots{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:861px) and (max-width:1100px){.wk-shots{grid-template-columns:repeat(4,1fr)}}
+
+.tier .price.q{font-size:1.35rem;letter-spacing:-.01em;color:var(--cobalt)}.tier.rec .price.q{color:#FFB224}
+.psub{margin:34px 0 18px;font-size:1.25rem}
