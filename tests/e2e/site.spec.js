@@ -198,10 +198,10 @@ test.describe('page features', () => {
     await skipCookies(page);
     await page.goto('/services/ai-automation/');
     await page.locator('#pricing .tier').nth(1).getByRole('link', { name: 'Get a Quote' }).click();
-    await expect(page).toHaveURL(/service=ai-automation&tier=lead-booking-system/);
+    await expect(page).toHaveURL(/service=ai-automation&tier=growth/);
     await expect(page.locator('input[data-slug="ai-automation"]')).toBeChecked();
-    await expect(page.locator('input[name="tier"]')).toHaveValue('lead-booking-system');
-    await expect(page.locator('#f-details')).toHaveValue(/Lead Booking System/);
+    await expect(page.locator('input[name="tier"]')).toHaveValue('growth');
+    await expect(page.locator('#f-details')).toHaveValue(/Growth/);
   });
 
   test('Work page lists the ads and each opens with video and screenshots', async ({ page }) => {

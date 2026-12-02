@@ -32,11 +32,11 @@ export const pricing: PriceSet[] = [
   {
     service: 'ai-automation', label: 'Automation',
     tiers: [
-      { id: 'ai-assistant', name: 'AI Assistant', bestFor: 'Answering common questions automatically', includes: ['WhatsApp or website assistant', 'Trained on your business info', 'Captures name and contact details', 'Sends leads to your email or sheet', 'Hands over to a person when needed'] },
-      { id: 'lead-booking-system', name: 'Lead & Booking System', bestFor: 'Businesses that book appointments or calls', recommended: true, includes: ['Everything in AI Assistant', 'Asks qualifying questions', 'Books into your calendar', 'Adds leads to your CRM', 'Reminder messages'] },
-      { id: 'custom-automation', name: 'Custom Automation', bestFor: 'Unique processes and bigger systems', includes: ['Process mapping', 'Multi-step workflows', 'Connects your existing tools', 'AI receptionist (calls) if needed', 'Testing and handover'] },
+      { id: 'starter', name: 'Starter', bestFor: 'For small businesses that want instant replies to customers, 24/7.', includes: ['1 ready-made AI agent on your website, WhatsApp or Instagram', 'Answers common questions and customer support, any time', 'Captures leads (name, email and phone)', 'Trained on your business info and documents', 'Quick setup and tuning to your business', 'Short video guide on how it works'] },
+      { id: 'growth', name: 'Growth', bestFor: 'For growing businesses that want leads, bookings and follow-ups on autopilot.', recommended: true, includes: ['Everything in Starter', 'Custom AI agent built around your process', 'Automatic appointment booking, synced to your calendar', 'New leads added to your CRM', 'Automatic email and SMS follow-ups', 'Connects 2 to 3 of your tools', 'Full onboarding for your team'] },
+      { id: 'custom', name: 'Custom', discuss: true, bestFor: 'For any business, small or large, that needs a system built around how it works.', includes: ['Everything in Growth', 'Several AI agents working together', 'AI voice receptionist for incoming and outgoing calls', 'Custom dashboards and data workflows', 'Connects as many tools as you need', 'Planned around your business, with strategy and training'] },
     ],
-    note: 'Setup prices are one-time. Monthly software or messaging costs (if any) are paid by you directly, and we explain them before you start.',
+    note: 'Setup is a one-time fee: 50% to start and 50% at launch. An optional monthly care plan covers monitoring, fixes, updates and priority support. Software, messaging and AI usage costs are paid by you directly on your own accounts, and we explain them before you start.',
   },
   {
     service: 'lead-generation', label: 'Lead Generation',
