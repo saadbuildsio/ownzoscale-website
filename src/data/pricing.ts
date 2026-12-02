@@ -32,11 +32,9 @@ export const pricing: PriceSet[] = [
   {
     service: 'ai-automation', label: 'Automation',
     tiers: [
-      { id: 'starter', name: 'Starter', bestFor: 'For small businesses that want instant replies to customers, 24/7.', includes: ['1 ready-made AI agent on your website, WhatsApp or Instagram', 'Answers common questions and customer support, any time', 'Captures leads (name, email and phone)', 'Trained on your business info and documents', 'Quick setup and tuning to your business', 'Short video guide on how it works'] },
-      { id: 'growth', name: 'Growth', bestFor: 'For growing businesses that want leads, bookings and follow-ups on autopilot.', recommended: true, includes: ['Everything in Starter', 'Custom AI agent built around your process', 'Automatic appointment booking, synced to your calendar', 'New leads added to your CRM', 'Automatic email and SMS follow-ups', 'Connects 2 to 3 of your tools', 'Full onboarding for your team'] },
-      { id: 'custom', name: 'Custom', discuss: true, bestFor: 'For any business, small or large, that needs a system built around how it works.', includes: ['Everything in Growth', 'Several AI agents working together', 'AI voice receptionist for incoming and outgoing calls', 'Custom dashboards and data workflows', 'Connects as many tools as you need', 'Planned around your business, with strategy and training'] },
+      { id: 'custom', name: 'Custom AI Automation', bestFor: 'Every business works differently. Tell us what you need and what you want to automate, and we build it around you and send a clear quote.', includes: ['AI agent on your website, WhatsApp or Instagram, answering 24/7', 'Lead capture and qualifying questions', 'Appointment booking synced to your calendar', 'New leads added to your CRM', 'Automatic email, SMS and WhatsApp follow-ups', 'AI voice receptionist for calls', 'Several AI agents working together', 'Custom dashboards and data workflows', 'Connects the tools you already use', 'Team onboarding and training', 'Optional monthly maintenance and support'] },
     ],
-    note: 'Setup is a one-time fee: 50% to start and 50% at launch. An optional monthly care plan covers monitoring, fixes, updates and priority support. Software, messaging and AI usage costs are paid by you directly on your own accounts, and we explain them before you start.',
+    note: 'Pick only what you need. Setup is a one-time fee: 50% to start and 50% at launch. Optional monthly maintenance covers monitoring, fixes, updates and priority support. Software, messaging and AI usage costs are paid by you directly on your own accounts, and we explain them before you start.',
   },
   {
     service: 'lead-generation', label: 'Lead Generation',

@@ -17,7 +17,13 @@ describe('services', () => {
 
 describe('pricing', () => {
   it('has a price set for every service', () => expect([...new Set(pricing.map((p) => p.service))].sort()).toEqual(services.map((s) => s.slug).sort()));
-  it.each(pricing.map((p) => [p.service, p]))('%s has 3 tiers with only the middle one Most Popular', (_, p: any) => {
+  it('Automation shows one custom package only', () => {
+    const a = pricing.filter((p) => p.service === 'ai-automation');
+    expect(a).toHaveLength(1);
+    expect(a[0].tiers).toHaveLength(1);
+    expect(a[0].tiers[0].recommended).toBeFalsy();
+  });
+  it.each(pricing.filter((p) => p.service !== 'ai-automation').map((p) => [p.service, p]))('%s has 3 tiers with only the middle one Most Popular', (_, p: any) => {
     expect(p.tiers).toHaveLength(3);
     expect(p.tiers.map((t: any) => !!t.recommended)).toEqual([false, true, false]);
   });

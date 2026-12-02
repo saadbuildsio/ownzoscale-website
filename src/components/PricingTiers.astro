@@ -4,7 +4,7 @@ import type { PriceSet } from '../data/pricing';
 interface Props { set: PriceSet; }
 const { set } = Astro.props;
 ---
-<div class="tiers">
+<div class:list={['tiers', { one: set.tiers.length === 1 }]}>
   {set.tiers.map((t) => (
     <div class:list={['tier', 'cc', { rec: t.recommended }]}>
       {t.recommended && <span class="badge">Most Popular</span>}

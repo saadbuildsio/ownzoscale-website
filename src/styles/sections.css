@@ -225,3 +225,7 @@
 
 .tier .price.q{font-size:1.35rem;letter-spacing:-.01em;color:var(--cobalt)}.tier.rec .price.q{color:#FFB224}
 .psub{margin:34px 0 18px;font-size:1.25rem}
+
+/* single package (e.g. Automation): one centred card, list in two columns on wide screens */
+.tiers.one{grid-template-columns:minmax(0,760px);justify-content:center}
+@media (min-width:760px){.tiers.one ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}

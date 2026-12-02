@@ -183,7 +183,7 @@ test.describe('page features', () => {
 
   test('each service page shows packages with the middle one Most Popular and no prices', async ({ page }) => {
     await skipCookies(page);
-    for (const s of ['ai-ads', 'short-form-video-editing', 'ai-automation', 'lead-generation', 'website-development']) {
+    for (const s of ['ai-ads', 'short-form-video-editing', 'lead-generation', 'website-development']) {
       await page.goto(`/services/${s}/`);
       const tiers = page.locator('#pricing .tiers').first().locator('.tier');
       await expect(tiers).toHaveCount(3);
@@ -196,12 +196,23 @@ test.describe('page features', () => {
 
   test('"Get a Quote" on a tier pre-fills the contact form', async ({ page }) => {
     await skipCookies(page);
-    await page.goto('/services/ai-automation/');
+    await page.goto('/services/lead-generation/');
     await page.locator('#pricing .tier').nth(1).getByRole('link', { name: 'Get a Quote' }).click();
-    await expect(page).toHaveURL(/service=ai-automation&tier=growth/);
-    await expect(page.locator('input[data-slug="ai-automation"]')).toBeChecked();
+    await expect(page).toHaveURL(/service=lead-generation&tier=growth/);
+    await expect(page.locator('input[data-slug="lead-generation"]')).toBeChecked();
     await expect(page.locator('input[name="tier"]')).toHaveValue('growth');
     await expect(page.locator('#f-details')).toHaveValue(/Growth/);
+  });
+
+  test('Automation shows one custom package that opens a quote request', async ({ page }) => {
+    await skipCookies(page);
+    await page.goto('/services/ai-automation/');
+    const tiers = page.locator('#pricing .tier');
+    await expect(tiers).toHaveCount(1);
+    await expect(tiers.locator('.badge')).toHaveCount(0);
+    expect(await page.locator('#pricing').innerText()).not.toMatch(/\$\d/);
+    await tiers.getByRole('link', { name: 'Get a Quote' }).click();
+    await expect(page).toHaveURL(/service=ai-automation&tier=custom/);
   });
 
   test('Work page lists the ads and each opens with video and screenshots', async ({ page }) => {
