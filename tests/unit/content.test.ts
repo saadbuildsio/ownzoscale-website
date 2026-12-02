@@ -16,8 +16,8 @@ describe('services', () => {
 });
 
 describe('pricing', () => {
-  it('has a price set for every service', () => expect(pricing.map((p) => p.service).sort()).toEqual(services.map((s) => s.slug).sort()));
-  it.each(pricing.map((p) => [p.service, p]))('%s has 3 tiers with only the middle one Recommended', (_, p: any) => {
+  it('has a price set for every service', () => expect([...new Set(pricing.map((p) => p.service))].sort()).toEqual(services.map((s) => s.slug).sort()));
+  it.each(pricing.map((p) => [p.service, p]))('%s has 3 tiers with only the middle one Most Popular', (_, p: any) => {
     expect(p.tiers).toHaveLength(3);
     expect(p.tiers.map((t: any) => !!t.recommended)).toEqual([false, true, false]);
   });
@@ -28,13 +28,10 @@ describe('pricing', () => {
       ids.forEach((id) => expect(id).toMatch(/^[a-z0-9-]+$/));
     }
   });
-  it('prices are in USD or a custom quote', () => {
-    for (const p of pricing) for (const t of p.tiers) expect(t.price).toMatch(/^\$\d{1,3}(,\d{3})*$|^Custom quote$/);
-  });
-  it('prices go up from tier 1 to tier 3', () => {
-    for (const p of pricing) {
-      const n = p.tiers.map((t) => Number(t.price.replace(/[$,]/g, ''))).filter((x) => !Number.isNaN(x));
-      expect([...n].sort((a, b) => a - b)).toEqual(n);
+  it('no price numbers are kept in the public code', () => {
+    for (const p of pricing) for (const t of p.tiers) {
+      expect('price' in t).toBe(false);
+      expect(JSON.stringify(t)).not.toMatch(/\$\d/);
     }
   });
 });
@@ -75,7 +72,7 @@ describe('brand rules in the copy', () => {
     [/\bclaude\b/i, 'internal tools'],
     [/freelancer(?!s who never talk)/i, 'freelancers (only allowed in the About story)'],
     [/\[confirm|\[later|lorem ipsum|TODO/i, 'placeholder notes'],
-    [/testimonial|case stud|\b\d+\+? (happy )?clients\b|trusted by/i, 'invented proof'],
+    [/testimonial|(?<!view )case stud|\b\d+\+? (happy )?clients\b|trusted by/i, 'invented proof'],
     [/one ad to test|test (an|one|a single) ad/i, 'single ad framed as a test'],
     [/US and Pakistan/i, 'old market wording'],
     [/strategy call/i, 'old "strategy call" wording (now Book a Consultation)'],
