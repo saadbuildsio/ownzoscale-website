@@ -18,6 +18,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Send the old Netlify address to the real domain (deploy previews are not affected)
+[[redirects]]
+  from = "https://ownzoscale.netlify.app/*"
+  to = "https://ownzoscale.com/:splat"
+  status = 301
+  force = true
+
 # Old link, renamed to Book a Consultation on 2026-11-28
 [[redirects]]
   from = "/book-a-call"

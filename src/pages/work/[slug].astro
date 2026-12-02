@@ -1,25 +1,50 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CTABox from '../../components/CTABox.astro';
+import Icon from '../../components/Icon.astro';
 import { projects } from '../../data/projects';
 import { services } from '../../data/services';
 export function getStaticPaths() { return projects.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props;
 const svc = services.find((s) => s.slug === p.service);
+const label = p.kind === 'client' ? 'Client project' : p.kind === 'concept' ? 'Concept project (created by OwnzoScale to show our approach)' : '';
 ---
 <BaseLayout title={`${p.title} | OwnzoScale Work`} description={p.summary}>
   <div slot="hero" class="wrap page-hero">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/work">Work</a> / {p.title}</nav>
     <span class="pill">{svc?.name}</span>
     <h1>{p.title}</h1>
-    <p class="sub">{p.kind === 'client' ? 'Client project' : 'Concept project (created by OwnzoScale to show our approach)'}</p>
+    <p class="sub">{label || p.summary}</p>
   </div>
-  <section class="sec"><div class="wrap case">
-    <h2>The goal</h2><p>{p.goal}</p>
-    <h2>The challenge</h2><p>{p.challenge}</p>
-    <h2>What we did</h2><p>{p.whatWeDid}</p>
-    <h2>What we delivered</h2><p>{p.delivered}</p>
-    {p.results && <><h2>Results</h2><p>{p.results}</p></>}
-  </div></section>
-  <CTABox title="Want something similar?" text="Tell us what you're working on and we'll suggest the best approach." />
+  {p.media ? (
+    <section class="sec"><div class="wrap wk-show">
+      <div class="wk-player"><video controls playsinline preload="metadata" poster={p.media.poster} src={p.media.video} aria-label={`${p.title} video`}></video></div>
+      <div class="wk-info">
+        {p.facts && <dl class="wk-facts">{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+        <div class="case">
+          <h2>The goal</h2><p>{p.goal}</p>
+          <h2>The challenge</h2><p>{p.challenge}</p>
+          <h2>What we did</h2><p>{p.whatWeDid}</p>
+          <h2>What we delivered</h2><p>{p.delivered}</p>
+          {p.results && <><h2>Results</h2><p>{p.results}</p></>}
+        </div>
+      </div>
+    </div></section>
+    <section class="sec" style="background:var(--mist)"><div class="wrap">
+      <h2 class="wk-h">Inside the ad</h2>
+      <div class="wk-shots">{p.media.shots.map((s) => (
+        <figure><img src={s.src} alt={s.caption} width="432" height="768" loading="lazy" /><figcaption><b>{s.time}</b>{s.caption}</figcaption></figure>
+      ))}</div>
+      {p.highlights && <div class="wk-why"><h2>What makes it work</h2><ul>{p.highlights.map((h) => <li><Icon name="check" /><span>{h}</span></li>)}</ul></div>}
+    </div></section>
+  ) : (
+    <section class="sec"><div class="wrap case">
+      <h2>The goal</h2><p>{p.goal}</p>
+      <h2>The challenge</h2><p>{p.challenge}</p>
+      <h2>What we did</h2><p>{p.whatWeDid}</p>
+      <h2>What we delivered</h2><p>{p.delivered}</p>
+      {p.results && <><h2>Results</h2><p>{p.results}</p></>}
+    </div></section>
+  )}
+  <CTABox title="Want an ad like this for your product?" text="Tell us about your product and where you want to advertise. We'll suggest the best approach." />
 </BaseLayout>
