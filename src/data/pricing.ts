@@ -1,5 +1,5 @@
 // Packages shown on the website WITHOUT prices (quotes are sent privately).
-// `price` is kept for internal reference only and is never rendered. Middle tier is always "Recommended".
+// `price` is kept for internal reference only and is never rendered. Middle tier is always labelled "Most Popular".
 export type Tier = { id: string; name: string; price: string; per?: string; bestFor: string; includes: string[]; recommended?: boolean; discuss?: boolean };
 export type PriceSet = { id?: string; service: string; label: string; title?: string; tiers: Tier[]; note?: string };
 

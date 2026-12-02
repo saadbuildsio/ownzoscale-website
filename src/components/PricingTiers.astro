@@ -7,7 +7,7 @@ const { set } = Astro.props;
 <div class="tiers">
   {set.tiers.map((t) => (
     <div class:list={['tier', 'cc', { rec: t.recommended }]}>
-      {t.recommended && <span class="badge">Recommended</span>}
+      {t.recommended && <span class="badge">Most Popular</span>}
       <h3>{t.name}</h3>
       <p class="for">{t.bestFor}</p>
       <div class="price q">{t.discuss ? "Let's discuss" : 'Custom quote'}</div>
