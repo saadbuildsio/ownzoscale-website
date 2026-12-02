@@ -181,22 +181,23 @@ test.describe('page features', () => {
     await expect(page.locator('#ai-ads')).toBeVisible();
   });
 
-  test('each service page shows 3 tiers with the middle one Recommended', async ({ page }) => {
+  test('each service page shows packages with the middle one Most Popular and no prices', async ({ page }) => {
     await skipCookies(page);
     for (const s of ['ai-ads', 'short-form-video-editing', 'ai-automation', 'lead-generation', 'website-development']) {
       await page.goto(`/services/${s}/`);
-      const tiers = page.locator('#pricing .tier');
+      const tiers = page.locator('#pricing .tiers').first().locator('.tier');
       await expect(tiers).toHaveCount(3);
       await expect(tiers.nth(1)).toHaveClass(/rec/);
-      await expect(tiers.nth(1).locator('.badge')).toHaveText('Recommended');
+      await expect(tiers.nth(1).locator('.badge')).toHaveText('Most Popular');
+      expect(await page.locator('#pricing').innerText()).not.toMatch(/\$\d/);
       expect(await tiers.nth(0).locator('a').getAttribute('href')).toMatch(new RegExp(`^/contact\\?service=${s}&tier=`));
     }
   });
 
-  test('"Get Started" on a tier pre-fills the contact form', async ({ page }) => {
+  test('"Get a Quote" on a tier pre-fills the contact form', async ({ page }) => {
     await skipCookies(page);
     await page.goto('/services/ai-automation/');
-    await page.locator('#pricing .tier').nth(1).getByRole('link', { name: 'Get Started' }).click();
+    await page.locator('#pricing .tier').nth(1).getByRole('link', { name: 'Get a Quote' }).click();
     await expect(page).toHaveURL(/service=ai-automation&tier=lead-booking-system/);
     await expect(page.locator('input[data-slug="ai-automation"]')).toBeChecked();
     await expect(page.locator('input[name="tier"]')).toHaveValue('lead-booking-system');
@@ -250,9 +251,18 @@ test.describe('keyboard and no-JavaScript visitors', () => {
     const page = await ctx.newPage();
     await page.goto('/services/ai-ads/');
     await expect(page.locator('h1')).toContainText('film shoot');
-    await expect(page.locator('#pricing .tier')).toHaveCount(3);
+    await expect(page.locator('#pricing .tier')).toHaveCount(6);
     await page.goto('/contact/');
     await expect(page.locator('form[name="enquiry"] button[type="submit"]')).toBeVisible();
     await ctx.close();
   });
 });
+
+test('work cards show a small "View case study" link, not a giant arrow', async ({ page }) => {
+  await page.goto('/work/');
+  const more = page.locator('.wk .more').first();
+  await expect(more).toHaveText(/View case study/);
+  const box = await more.locator('svg').boundingBox();
+  expect(box.width).toBeLessThan(24);
+});
+
