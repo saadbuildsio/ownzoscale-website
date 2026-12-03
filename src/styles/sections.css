@@ -229,3 +229,5 @@
 /* single package (e.g. Automation): one centred card, list in two columns on wide screens */
 .tiers.one{grid-template-columns:minmax(0,760px);justify-content:center}
 @media (min-width:760px){.tiers.one ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+.founder .photo img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+.founder picture.photo{background:none;overflow:hidden}
