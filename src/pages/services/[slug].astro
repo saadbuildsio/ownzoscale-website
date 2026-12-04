@@ -97,7 +97,7 @@ const serviceLd = {
 
   <section class="sec" id="pricing" style="background:var(--mist)"><div class="wrap">
     <SectionHead title="Packages" text="Pick a starting point. Tell us what you need and we'll send a clear, fixed quote before any work begins." />
-    {priceSets.map((set) => <>{priceSets.length > 1 && <h3 class="psub">{set.title}</h3>}<PricingTiers set={set} /></>)}
+    {priceSets.map((set, i) => <>{priceSets.length > 1 && <h3 class="psub">{set.title}</h3>}<PricingTiers set={set} showNotes={i === priceSets.length - 1} /></>)}
   </div></section>
 
   <section class="sec"><div class="wrap">

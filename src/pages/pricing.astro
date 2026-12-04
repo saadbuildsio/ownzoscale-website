@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import CTABox from '../components/CTABox.astro';
 import SectionHead from '../components/SectionHead.astro';
 import PricingTiers from '../components/PricingTiers.astro';
-import { pricing, setId } from '../data/pricing';
+import { pricing, setId, generalTerms } from '../data/pricing';
 import { services } from '../data/services';
 import { terms } from '../data/site';
 const nameOf = (p: { service: string; title?: string }) => p.title || services.find((s) => s.slug === p.service)!.name;
@@ -19,7 +19,7 @@ const faqs: [string, string][] = [
   <div slot="hero" class="wrap page-hero">
     <span class="pill">Pricing</span>
     <h1>Clear packages. <em>Fixed quotes.</em></h1>
-    <p class="sub">Every service has three options so you can start where it makes sense. Tell us what you need and we'll send a clear, fixed quote, usually within 24 hours. No surprises, no hidden costs.</p>
+    <p class="sub">Most services have three options so you can start where it makes sense. Tell us what you need and we'll send a clear, fixed quote, usually within 24 hours. No surprises, no hidden costs.</p>
   </div>
 
   <section class="sec" style="background:var(--mist)"><div class="wrap">
@@ -42,6 +42,11 @@ const faqs: [string, string][] = [
     <div class="lb cc"><h3>Good to know</h3><ul>
       {['Ad spend (paid to Meta or Google) is separate from our fee.', 'Automations: third-party tools (like WhatsApp messaging, AI usage or a CRM) are billed separately by those providers, based on your setup. We list every cost before you start.', 'Every ad includes up to 2 revision rounds.', 'You own everything once paid for.', terms.payment].map((x) => <li><Icon name="check" /><span>{x}</span></li>)}
     </ul></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <SectionHead title="General project terms" />
+    <ul class="terms-list">{generalTerms.map((t) => <li>{t}</li>)}</ul>
   </div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap">

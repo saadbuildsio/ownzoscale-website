@@ -1,8 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import type { PriceSet } from '../data/pricing';
-interface Props { set: PriceSet; }
-const { set } = Astro.props;
+interface Props { set: PriceSet; showNotes?: boolean; }
+const { set, showNotes = true } = Astro.props;
 ---
 <div class:list={['tiers', { one: set.tiers.length === 1 }]}>
   {set.tiers.map((t) => (
@@ -18,5 +18,15 @@ const { set } = Astro.props;
     </div>
   ))}
 </div>
-{set.note && <p class="draft">{set.note}</p>}
+{showNotes && set.notes?.length && (
+  <div class="pnotes">
+    {set.notes.map((n) => (
+      <div class="pnote">
+        <h4>{n.title}</h4>
+        {n.text && <p>{n.text}</p>}
+        {n.items && <ul>{n.items.map((x) => <li>{x}</li>)}</ul>}
+      </div>
+    ))}
+  </div>
+)}
 <p class="draft">Tell us what you need and we'll send a clear, fixed quote, usually within 24 hours.</p>
