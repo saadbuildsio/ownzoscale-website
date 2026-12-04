@@ -48,9 +48,9 @@ export const pricing: PriceSet[] = [
   {
     service: 'website-development', label: 'Websites',
     tiers: [
-      { id: 'landing-page', name: 'Landing Page', bestFor: 'One offer or ad campaign', includes: ['1 conversion-focused page', 'Mobile-first', 'Enquiry form', 'Speed and SEO basics'] },
-      { id: 'business-website', name: 'Business Website', bestFor: 'Most service businesses', recommended: true, includes: ['Up to 6 pages', 'Clear service pages', 'Enquiry form', 'Speed and technical SEO', 'Google Analytics setup'] },
-      { id: 'ecommerce-store', name: 'E-commerce Store', bestFor: 'Selling products online', includes: ['Store setup', 'Up to 30 products added', 'Payments and shipping setup', 'Mobile-first design', 'Speed and SEO basics'] },
+      { id: 'landing-page', name: 'Landing Page', bestFor: 'High-converting landing pages designed to turn visitors into leads or customers.', includes: ['Custom landing page design', 'Responsive mobile-friendly layout', 'Conversion-focused sections', 'Contact forms and CTA buttons', 'WhatsApp integration', 'Basic on-page SEO', 'Speed optimization'] },
+      { id: 'business-website', name: 'Business Website', bestFor: 'Professional websites that establish credibility and showcase your business online.', recommended: true, includes: ['Custom website design', 'Up to agreed number of pages', 'Home, About, Services, Contact pages', 'Mobile-responsive design', 'Contact forms and WhatsApp integration', 'Basic SEO setup', 'Speed optimization'] },
+      { id: 'ecommerce-website', name: 'E-commerce Website', bestFor: 'Online stores designed to showcase products and help businesses sell online.', includes: ['Custom online store design', 'Product and category pages', 'Shopping cart and checkout', 'Payment gateway integration', 'Order management setup', 'Mobile-responsive design', 'Basic SEO setup', 'Store testing and launch'] },
     ],
   },
 ];
