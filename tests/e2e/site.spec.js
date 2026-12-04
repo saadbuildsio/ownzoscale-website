@@ -198,10 +198,10 @@ test.describe('page features', () => {
     await skipCookies(page);
     await page.goto('/services/lead-generation/');
     await page.locator('#pricing .tier').nth(1).getByRole('link', { name: 'Get a Quote' }).click();
-    await expect(page).toHaveURL(/service=lead-generation&tier=growth/);
+    await expect(page).toHaveURL(/service=lead-generation&tier=meta-ads/);
     await expect(page.locator('input[data-slug="lead-generation"]')).toBeChecked();
-    await expect(page.locator('input[name="tier"]')).toHaveValue('growth');
-    await expect(page.locator('#f-details')).toHaveValue(/Growth/);
+    await expect(page.locator('input[name="tier"]')).toHaveValue('meta-ads');
+    await expect(page.locator('#f-details')).toHaveValue(/Meta Ads/);
   });
 
   test('Automation shows one custom package that opens a quote request', async ({ page }) => {

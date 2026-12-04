@@ -39,11 +39,11 @@ export const pricing: PriceSet[] = [
   {
     service: 'lead-generation', label: 'Lead Generation',
     tiers: [
-      { id: 'starter', name: 'Starter', per: '/month', bestFor: 'Testing one channel', includes: ['1 platform (Meta or Google)', 'Campaign setup', 'Lead form', 'Monthly report'] },
-      { id: 'growth', name: 'Growth', per: '/month', bestFor: 'Steady enquiries from Meta and Google', recommended: true, includes: ['Meta and Google', 'Lead forms and funnel', 'Lead tracking setup', 'Ongoing improvements', 'Report every 2 weeks'] },
-      { id: 'scale', name: 'Scale', per: '/month', bestFor: 'Multiple services or locations', includes: ['Multiple campaigns and locations', 'Fresh ad creative plan', 'Weekly report', 'Monthly review call'] },
+      { id: 'google-ads', name: 'Google Ads', per: '/month', bestFor: 'For businesses that want leads from people already searching for their service.', includes: ['Google Search campaign setup and management', 'Keyword research for your service and area', 'Ad copy written by our team', 'Google lead form or your existing page', 'Conversion and lead tracking', 'Weekly improvements to cut wasted spend', 'Leads sent to your email or sheet', 'Monthly report in plain English'] },
+      { id: 'meta-ads', name: 'Meta Ads', per: '/month', bestFor: 'For businesses that want a steady flow of leads from Facebook and Instagram.', recommended: true, includes: ['Facebook and Instagram campaign setup and management', 'Audience targeting for your ideal customers', 'Your videos and images turned into ads, with copy by our team', 'Instant lead forms with qualifying questions', 'Pixel and lead tracking setup', 'Ongoing testing of audiences and ad versions', 'Leads sent to your email or sheet', 'Report every 2 weeks'] },
+      { id: 'meta-google-ads', name: 'Meta + Google Ads', per: '/month', bestFor: 'For businesses that want leads from both social media and search.', includes: ['Everything in Google Ads and Meta Ads', 'Retargeting people who visited but did not enquire', 'Budget shifted to the platform bringing cheaper leads', 'Full lead tracking across both platforms', 'Report every 2 weeks', 'Monthly review call'] },
     ],
-    note: 'Management fee only. Your ad budget is paid directly to Meta or Google.',
+    note: 'Lead generation only: you share your videos and images, we turn them into ads and run them. Need new ad creative or a landing page? Add it from our other services. Your ad budget is paid directly to Meta or Google, and you own your ad accounts and leads. Monthly after the first 3 months.',
   },
   {
     service: 'website-development', label: 'Websites',
