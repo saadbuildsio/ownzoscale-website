@@ -275,15 +275,12 @@ export const pricing: PriceSet[] = [
       {
         "title": "Lead generation scope and terms",
         "items": [
-          "This service covers advertising campaign management and lead generation. The client supplies the images and videos used in the campaigns.",
-          "Ad copy and creative direction are included as described above. Producing new video or image creatives is available separately through AI Ads & Creative Production.",
-          "Landing page design or development is available separately through Website Development.",
-          "The client pays advertising spend directly to Meta or Google through their own ad accounts.",
-          "The client owns their ad accounts and the leads collected through them.",
-          "The client must provide the required account access, business information, offer details and any necessary website or tracking access.",
-          "The initial engagement is 3 months. After that, service continues on a month-to-month basis unless either party agrees otherwise in writing.",
-          "Lead volume and quality depend on factors including budget, offer, market, competition, landing page and follow-up. A specific number of leads or sales is not guaranteed."
-        ]
+        "We run and manage your ad campaigns. You supply the images and videos.",
+        "New ad creatives and landing pages are available separately through our other services.",
+        "Ad spend is paid by you directly to Meta or Google. You own your ad accounts and leads.",
+        "3-month start, then month to month.",
+        "Results depend on budget, offer and market, so a set number of leads or sales is not guaranteed."
+]
       }
     ]
   },
