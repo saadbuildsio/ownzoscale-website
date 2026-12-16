@@ -24,7 +24,10 @@ const budgets = ['Under $500', '$500–$1,000', '$1,000–$2,500', '$2,500–$5,
         <div class="field"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" required data-msg="Please add your email so we can reply." /></div>
       </div>
       <div class="row2">
+        <div class="field"><label for="f-phone">WhatsApp number <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 555 123 4567" /></div>
         <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" type="text" autocomplete="organization" required data-msg="Please add your business name." /></div>
+      </div>
+      <div class="row2">
         <div class="field"><label for="f-web">Website or social link <span class="opt">(optional)</span></label><input id="f-web" name="website" type="text" inputmode="url" placeholder="yourbusiness.com" /></div>
       </div>
 
@@ -64,7 +67,6 @@ const budgets = ['Under $500', '$500–$1,000', '$1,000–$2,500', '$2,500–$5,
         <ul>
           <li><Icon name="mail" /><span>{site.email}</span></li>
           <li><Icon name="wa" /><a href={whatsappLink} target="_blank" rel="noopener">WhatsApp: +92 311 0020911</a></li>
-          <li><Icon name="talk" /><a href="/book-a-consultation">Prefer to talk? Book a Consultation</a></li>
         </ul>
       </div>
     </aside>

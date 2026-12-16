@@ -97,6 +97,5 @@ document.addEventListener('click', (e) => {
   if (!a) return;
   const href = a.getAttribute('href') || '';
   if (href.includes('wa.me')) track('whatsapp_click');
-  else if (href.startsWith('/book-a-consultation')) track('book_consultation_click');
   else if (href.startsWith('/contact')) track('discuss_project_click', { from: location.pathname });
 });
