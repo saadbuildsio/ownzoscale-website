@@ -94,3 +94,10 @@
 .nav.stuck .head-cta{padding-block:9px}
 @keyframes navIn{from{transform:translateY(-100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.nav.stuck{animation:none}}
+/* Services dropdown grouped (2026-12-17) */
+.drop-g{min-width:320px}
+.drop-g .dg+.dg{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.dg-h{display:block;padding:8px 12px 2px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt)}
+.drop-g ul{list-style:none;margin:0;padding:0}
+.m-gh{display:block;padding:12px 4px 4px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt)}
+.nav .drop-g ul{display:block;gap:0}

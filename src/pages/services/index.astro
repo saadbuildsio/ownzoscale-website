@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import CTABox from '../../components/CTABox.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import { services } from '../../data/services';
+import { services, serviceGroups } from '../../data/services';
 
 const blocks: Record<string, { problem: string; what: string; who: string; btn: string }> = {
   'ai-ads': { problem: 'Good ads cost a lot to film, and they get old fast.', what: 'We create commercial-quality video ads and product photos with AI.', who: 'Product brands, online stores, any business running ads.', btn: 'View AI Ads' },
@@ -15,7 +15,7 @@ const blocks: Record<string, { problem: string; what: string; who: string; btn: 
 ---
 <BaseLayout
   title="Services | AI Ads, Video Editing, Automation, Leads & Websites | OwnzoScale"
-  description="Explore OwnzoScale's five services: AI ads, short-form video editing, AI automation, lead generation and website development. Hire one or combine them."
+  description="OwnzoScale services in three groups: ads and creative production, websites and digital experiences, and lead generation with AI automation. Hire one or combine them."
 >
   <div slot="hero" class="wrap page-hero">
     <span class="pill">Our services</span>
@@ -23,12 +23,18 @@ const blocks: Record<string, { problem: string; what: string; who: string; btn: 
     <p class="sub">From creative to technology, find the right solutions for your business.</p>
   </div>
 
-  <section class="sec"><div class="wrap sv-list">
-    {services.map((s) => { const b = blocks[s.slug]; return (
+  {serviceGroups.map((g, gi) => (
+  <section class="sec grp-sec" id={g.id} style={gi % 2 ? 'background:var(--mist)' : undefined}><div class="wrap">
+    <div class="grp-head">
+      <span class="grp-num">{g.num}</span>
+      <div><h2>{g.name}</h2><ul class="sv-subs">{g.items.map((i) => <li>{i.label}</li>)}</ul></div>
+    </div>
+    <div class="sv-list">
+    {g.slugs.map((slug) => services.find((x) => x.slug === slug)!).map((s) => { const b = blocks[s.slug]; return (
       <article class:list={['sv', 'cc']}>
         <div class="sv-top">
           <span class="ic"><Icon name={s.icon as any} /></span>
-          <div><h2>{s.name}</h2></div>
+          <div><h3 class="sv-name">{s.name}</h3></div>
         </div>
         <dl>
           <div><dt>The problem</dt><dd>{b.problem}</dd></div>
@@ -39,7 +45,9 @@ const blocks: Record<string, { problem: string; what: string; who: string; btn: 
         <a class="btn btn-s sv-btn" href={`/services/${s.slug}`}>{b.btn} <Icon name="arrow" /></a>
       </article>
     ); })}
+    </div>
   </div></section>
+  ))}
 
   <section class="band sec"><div class="wrap qual">
     <div>

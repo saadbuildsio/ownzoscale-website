@@ -36,3 +36,36 @@ export const services = [
     subs: ['Business Websites', 'Landing Pages & Funnels', 'E-commerce Stores', 'Speed & Technical SEO'],
   },
 ];
+
+// Three groups shown on the homepage, Services page and menu (2026-12-17).
+// The five service pages above stay, each group links into them.
+export const serviceGroups = [
+  {
+    id: 'creative', num: '01', name: 'Ads & Creative Production', icon: 'ads', cta: 'Explore Creative Services',
+    slugs: ['ai-ads', 'short-form-video-editing'],
+    items: [
+      { label: 'AI Video Ads & Commercials', slug: 'ai-ads' },
+      { label: 'Short-Form Video Editing (Reels, TikToks & Shorts)', slug: 'short-form-video-editing' },
+      { label: 'AI UGC-Style Video Ads', slug: 'ai-ads' },
+      { label: 'Cinematic Brand & Product Videos', slug: 'ai-ads' },
+    ],
+  },
+  {
+    id: 'web', num: '02', name: 'Websites & Digital Experiences', icon: 'web', cta: 'Explore Web Services',
+    slugs: ['website-development'],
+    items: [
+      { label: 'Business Website Development', slug: 'website-development' },
+      { label: 'Landing Pages & Funnels', slug: 'website-development' },
+      { label: 'E-commerce Websites', slug: 'website-development' },
+    ],
+  },
+  {
+    id: 'growth', num: '03', name: 'Lead Generation & AI Automation', icon: 'lead', cta: 'Explore Growth Services',
+    slugs: ['lead-generation', 'ai-automation'],
+    items: [
+      { label: 'Meta & Google Lead Generation', slug: 'lead-generation' },
+      { label: 'AI Agents & Assistants', slug: 'ai-automation' },
+      { label: 'Business Process Automation', slug: 'ai-automation' },
+    ],
+  },
+];

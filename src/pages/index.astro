@@ -4,7 +4,7 @@ import HeroVisual from '../components/HeroVisual.astro';
 import Icon from '../components/Icon.astro';
 import CTABox from '../components/CTABox.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { services } from '../data/services';
+import { services, serviceGroups } from '../data/services';
 
 const steps = [
   { icon: 'talk', title: 'Tell us about your business', text: "Share what's working and what isn't." },
@@ -44,14 +44,14 @@ const faqs = [
     <HeroVisual />
   </div>
 
-  <div class="svc-wrap" id="services"><div class="wrap"><h2 class="sr-only">Our services</h2><div class="svc-row">
-    {services.map((s) => (
-      <a class:list={['svc', 'cc']} href={`/services/${s.slug}`}>
-        
-        <span class="ic"><Icon name={s.icon as any} /></span>
-        <h3>{s.name}</h3><p>{s.short}</p>
-        <span class="more">Learn more <Icon name="arrow" /></span>
-      </a>
+  <div class="svc-wrap" id="services"><div class="wrap"><h2 class="sr-only">Our services</h2><div class="grp-row">
+    {serviceGroups.map((g) => (
+      <div class="grp cc">
+        <div class="grp-top"><span class="ic"><Icon name={g.icon as any} /></span><span class="grp-num">{g.num}</span></div>
+        <h3>{g.name}</h3>
+        <ul>{g.items.map((i) => <li><a href={`/services/${i.slug}`}><Icon name="check" />{i.label}</a></li>)}</ul>
+        <a class="more" href={`/services#${g.id}`}>{g.cta} <Icon name="arrow" /></a>
+      </div>
     ))}
   </div></div></div>
 
