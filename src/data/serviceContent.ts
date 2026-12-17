@@ -36,7 +36,7 @@ export const servicePages: ServicePageContent[] = [
     slug: 'ai-ads',
     seoTitle: 'AI Video Ads & Product Commercials | OwnzoScale',
     description: 'AI product commercials, UGC-style video ads, cinematic brand films and AI product photography. Professional ads without the cost of a film shoot.',
-    pill: 'Flagship service',
+    pill: 'AI Ads & Creative Production',
     h1: ['Professional ads without the cost of a', 'film shoot.'],
     sub: 'We create video ads and product visuals with AI that look polished, feel real and are ready for Meta, TikTok, YouTube and your website.',
     primary: contact('Discuss Your Ad Project', 'ai-ads'),

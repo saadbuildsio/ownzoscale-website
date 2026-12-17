@@ -19,16 +19,16 @@ const blocks: Record<string, { problem: string; what: string; who: string; btn: 
 >
   <div slot="hero" class="wrap page-hero">
     <span class="pill">Our services</span>
-    <h1>Five services. One goal: <em>more customers for your business.</em></h1>
-    <p class="sub">Pick the service you need, or tell us your goal and we'll recommend the right mix. Every service can be hired on its own.</p>
+    <h1>Everything your business needs to <em>move forward.</em></h1>
+    <p class="sub">From creative to technology, find the right solutions for your business.</p>
   </div>
 
   <section class="sec"><div class="wrap sv-list">
     {services.map((s) => { const b = blocks[s.slug]; return (
-      <article class:list={['sv', 'cc', { flag: s.flagship }]}>
+      <article class:list={['sv', 'cc']}>
         <div class="sv-top">
           <span class="ic"><Icon name={s.icon as any} /></span>
-          <div><h2>{s.name}</h2>{s.flagship && <span class="flagtag">Flagship</span>}</div>
+          <div><h2>{s.name}</h2></div>
         </div>
         <dl>
           <div><dt>The problem</dt><dd>{b.problem}</dd></div>

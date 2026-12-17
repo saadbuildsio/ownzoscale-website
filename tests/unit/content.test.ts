@@ -11,7 +11,7 @@ describe('services', () => {
   it('are the 5 approved services in the approved order', () => {
     expect(services.map((s) => s.slug)).toEqual(['ai-ads', 'short-form-video-editing', 'ai-automation', 'lead-generation', 'website-development']);
   });
-  it('only AI Ads is flagship', () => expect(services.filter((s) => s.flagship).map((s) => s.slug)).toEqual(['ai-ads']));
+  it('no service is marked flagship (all services equal)', () => expect(services.filter((s: any) => s.flagship)).toEqual([]));
   it('every icon exists', () => services.forEach((s) => expect(icons).toHaveProperty(s.icon)));
 });
 

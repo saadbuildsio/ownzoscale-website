@@ -36,8 +36,8 @@ const faqs = [
   <div slot="hero" class="wrap hero-grid">
     <div>
       <span class="pill">AI Creative &amp; Growth Agency</span>
-      <h1>Ads, videos, automations and websites that <em>bring you customers.</em></h1>
-      <p class="sub">We make scroll-stopping ads and videos, set up AI that replies to your leads in seconds, and build websites that turn visitors into enquiries. We start by understanding your business, then do only what will make a real difference.</p>
+      <h1>Make your business <em>impossible to ignore.</em></h1>
+      <p class="sub">We create attention-grabbing ads and videos, generate leads, build smarter business systems and design websites that help businesses stand out, connect with customers and grow.</p>
       <div class="ctas"><a class="btn btn-p" href="/contact">Discuss Your Project <Icon name="arrow" /></a><a class="btn btn-s" href="/services">Our Services</a></div>
       <div class="trust"><span><Icon name="check" />You own everything we make</span><span><Icon name="check" />Fixed quotes upfront</span><span><Icon name="check" />No pressure to buy more</span></div>
     </div>
@@ -46,8 +46,8 @@ const faqs = [
 
   <div class="svc-wrap" id="services"><div class="wrap"><h2 class="sr-only">Our services</h2><div class="svc-row">
     {services.map((s) => (
-      <a class:list={['svc', 'cc', { flag: s.flagship }]} href={`/services/${s.slug}`}>
-        {s.flagship && <span class="flagtag">Flagship</span>}
+      <a class:list={['svc', 'cc']} href={`/services/${s.slug}`}>
+        
         <span class="ic"><Icon name={s.icon as any} /></span>
         <h3>{s.name}</h3><p>{s.short}</p>
         <span class="more">Learn more <Icon name="arrow" /></span>
@@ -67,7 +67,7 @@ const faqs = [
   <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="two">
       <div>
-        <span class="flagtag">Our flagship service</span>
+        <span class="flagtag">AI Ads &amp; Creative Production</span>
         <h2 style="margin-top:10px">Ads that look expensive. Without the expensive shoot.</h2>
         <p>A traditional commercial means a studio, a crew, actors and weeks of waiting. We create the same polished look with AI, so you can launch faster, test more ideas, and keep your ads fresh.</p>
         <div class="ctas"><a class="btn btn-p" href="/services/ai-ads">Explore AI Ads <Icon name="arrow" /></a></div>

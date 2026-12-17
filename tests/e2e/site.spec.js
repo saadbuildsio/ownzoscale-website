@@ -278,3 +278,16 @@ test('work cards show a small "View case study" link, not a giant arrow', async 
   expect(box.width).toBeLessThan(24);
 });
 
+
+test('header pins to the top after scrolling, on desktop and phone', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('oz-cookie-choice', 'decline'));
+  await page.goto('/services/ai-ads/');
+  const head = page.locator('header.nav');
+  await expect(head).not.toHaveClass(/stuck/);
+  await page.mouse.wheel(0, 1500);
+  await expect(head).toHaveClass(/stuck/);
+  await expect.poll(async () => Math.round((await head.boundingBox()).y)).toBe(0);
+  expect((await head.boundingBox()).height).toBeLessThan(80);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(head).not.toHaveClass(/stuck/);
+});
