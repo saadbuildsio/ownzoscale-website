@@ -28,7 +28,7 @@ export type ServicePageContent = {
   cta: { heading: string; text: string; primary: Btn };
 };
 
-const call: Btn = { label: 'Book a Consultation', href: '/book-a-consultation' };
+const call: Btn = { label: 'View Packages', href: '#pricing' };
 const contact = (label: string, slug: string): Btn => ({ label, href: `/contact?service=${slug}` });
 
 export const servicePages: ServicePageContent[] = [
@@ -36,7 +36,7 @@ export const servicePages: ServicePageContent[] = [
     slug: 'ai-ads',
     seoTitle: 'AI Video Ads & Product Commercials | OwnzoScale',
     description: 'AI product commercials, UGC-style video ads, cinematic brand films and AI product photography. Professional ads without the cost of a film shoot.',
-    pill: 'Flagship service',
+    pill: 'AI Ads & Creative Production',
     h1: ['Professional ads without the cost of a', 'film shoot.'],
     sub: 'We create video ads and product visuals with AI that look polished, feel real and are ready for Meta, TikTok, YouTube and your website.',
     primary: contact('Discuss Your Ad Project', 'ai-ads'),
@@ -107,8 +107,8 @@ export const servicePages: ServicePageContent[] = [
     description: 'AI assistants that answer enquiries on WhatsApp and your website, qualify leads and book appointments, plus CRM and workflow automation that saves your team time.',
     h1: ['Never leave an enquiry', 'waiting again.'],
     sub: 'We set up AI assistants that reply to your customers in seconds, ask the right questions and book appointments, plus automations that take repetitive admin off your team.',
-    primary: { label: 'Book a Consultation', href: '/book-a-consultation' },
-    secondary: { label: 'Discuss Your Project', href: '/contact?service=ai-automation' },
+    primary: contact('Discuss Your Project', 'ai-automation'),
+    secondary: call,
     visual: { tag: { title: 'WhatsApp assistant', sub: 'Example conversation' }, cards: [{ kind: 'chat', title: 'Consultation booked', sub: 'Tue · 11:00 AM' }, { kind: 'edit', title: 'Lead added to CRM', sub: 'Name · Phone · Budget' }], label: 'Illustration of an AI assistant replying to an enquiry and booking an appointment' },
     problem: { heading: 'Every slow reply is a customer who might go elsewhere.', paras: ["Messages come in while you're with a client, driving, or asleep. By the time you reply, some people have already booked with someone else. And your team spends hours copying details between apps, sending reminders and answering the same questions.", 'Automation handles the repetitive part, so you and your team can focus on the work that needs a person.'] },
     aside: { title: 'What automation can take off your plate', items: ['Replying to common questions', 'Collecting names and contact details', 'Booking calls and appointments', 'Adding leads to your CRM or sheet', 'Sending follow-ups and reminders'] },
@@ -133,7 +133,7 @@ export const servicePages: ServicePageContent[] = [
       ['Is my customer data safe?', 'We use trusted platforms, set accounts up in your name, and only collect the information the system needs.'],
     ],
     related: [{ slug: 'lead-generation', text: 'Bring in more enquiries for your assistant to answer.' }, { slug: 'website-development', text: 'Add an assistant to a fast, clear website.' }],
-    cta: { heading: 'How many enquiries are waiting for a reply right now?', text: "Book a consultation and we'll show you what could be automated in your business, and what's better left to a person.", primary: { label: 'Book a Consultation', href: '/book-a-consultation' } },
+    cta: { heading: 'How many enquiries are waiting for a reply right now?', text: "Tell us how enquiries work today and we'll show you what could be automated in your business, and what's better left to a person.", primary: contact('Discuss Your Project', 'ai-automation') },
   },
   {
     slug: 'lead-generation',
@@ -156,7 +156,7 @@ export const servicePages: ServicePageContent[] = [
     band: { heading: 'Getting leads is half the job. Replying fast is the other half.', paras: ["Leads go cold quickly. We make sure every lead lands where you'll see it: email, sheet or CRM.", 'If you want, our AI Automation service can reply to new leads instantly and book them in.'], checks: ['Campaigns run in your own ad account', 'Every lead sent where you will see it', 'Clear numbers: leads, cost, source', 'Changes made based on real results', 'A straight answer to "is this working?"'] },
     steps: { heading: 'Our approach', intro: 'Careful setup first, then steady improvement.', list: [['Plan', 'We learn your services, ideal customer, areas and budget.'], ['Build', 'Campaigns, ads, forms and tracking are set up and checked.'], ['Launch', 'Campaigns go live with your approval.'], ['Improve', "We watch results, cut what isn't working and put more into what is."], ['Report', 'You get clear reports and a straight answer to "is this working?".']] },
     goodFor: { title: 'Good for', items: ['Local service businesses', 'Clinics, real estate and home services', 'Coaches and consultants', 'B2B companies that sell through calls', 'Businesses that want steady enquiries, not one-off spikes'] },
-    receive: ['Campaigns set up in your own ad account', 'Lead forms or landing pages', 'Lead tracking so you know where each lead came from', 'Simple, regular reports'],
+    receive: ['Campaigns set up in your own ad account', 'Lead forms, or ads sent to your existing page', 'Lead tracking so you know where each lead came from', 'Simple, regular reports'],
     notes: [
       { heading: 'An honest note', text: "No one can honestly guarantee a set number of leads or sales. Results depend on your offer, market, budget and how quickly leads are followed up. What we promise is a careful setup, constant improvement and clear reporting, so you always know what your money is doing." },
       { heading: 'Ad budget vs management fee', text: "Your ad budget is paid directly to Meta or Google from your own ad account. Our fee covers planning, setup, management and reporting. We'll recommend a starting budget based on your goals." },

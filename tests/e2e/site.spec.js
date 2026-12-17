@@ -39,7 +39,8 @@ test.describe('every page', () => {
 
   test('old /book-a-call links are redirected in netlify.toml', async () => {
     const { readFileSync } = await import('node:fs');
-    expect(readFileSync('netlify.toml', 'utf8')).toMatch(/from = "\/book-a-call"[\s\S]*?to = "\/book-a-consultation"/);
+    expect(readFileSync('netlify.toml', 'utf8')).toMatch(/from = "\/book-a-call"[\s\S]*?to = "\/contact"/);
+    expect(readFileSync('netlify.toml', 'utf8')).toMatch(/from = "\/book-a-consultation"[\s\S]*?to = "\/contact"/);
   });
 
   test('unknown pages show the 404 page', async ({ page }) => {
@@ -63,8 +64,8 @@ test.describe('every page', () => {
     const sm = await (await request.get('/sitemap.xml')).text();
     expect(sm).toContain('https://ownzoscale.com/services/ai-ads/');
     expect(sm).not.toContain('thank-you');
-    expect((sm.match(/<loc>/g) || []).length).toBe(17);
-    expect(sm).toContain('/book-a-consultation/');
+    expect((sm.match(/<loc>/g) || []).length).toBe(16);
+    expect(sm).not.toContain('book-a-consultation');
     expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://ownzoscale.com/sitemap.xml');
   });
 });
@@ -181,26 +182,38 @@ test.describe('page features', () => {
     await expect(page.locator('#ai-ads')).toBeVisible();
   });
 
-  test('each service page shows 3 tiers with the middle one Recommended', async ({ page }) => {
+  test('each service page shows packages with the middle one Most Popular and no prices', async ({ page }) => {
     await skipCookies(page);
-    for (const s of ['ai-ads', 'short-form-video-editing', 'ai-automation', 'lead-generation', 'website-development']) {
+    for (const s of ['ai-ads', 'short-form-video-editing', 'lead-generation', 'website-development']) {
       await page.goto(`/services/${s}/`);
-      const tiers = page.locator('#pricing .tier');
+      const tiers = page.locator('#pricing .tiers').first().locator('.tier');
       await expect(tiers).toHaveCount(3);
       await expect(tiers.nth(1)).toHaveClass(/rec/);
-      await expect(tiers.nth(1).locator('.badge')).toHaveText('Recommended');
+      await expect(tiers.nth(1).locator('.badge')).toHaveText('Most Popular');
+      expect(await page.locator('#pricing').innerText()).not.toMatch(/\$\d/);
       expect(await tiers.nth(0).locator('a').getAttribute('href')).toMatch(new RegExp(`^/contact\\?service=${s}&tier=`));
     }
   });
 
-  test('"Get Started" on a tier pre-fills the contact form', async ({ page }) => {
+  test('"Get a Quote" on a tier pre-fills the contact form', async ({ page }) => {
+    await skipCookies(page);
+    await page.goto('/services/lead-generation/');
+    await page.locator('#pricing .tier').nth(1).getByRole('link', { name: 'Get a Quote' }).click();
+    await expect(page).toHaveURL(/service=lead-generation&tier=meta-ads/);
+    await expect(page.locator('input[data-slug="lead-generation"]')).toBeChecked();
+    await expect(page.locator('input[name="tier"]')).toHaveValue('meta-ads');
+    await expect(page.locator('#f-details')).toHaveValue(/Meta Ads/);
+  });
+
+  test('Automation shows one custom package that opens a quote request', async ({ page }) => {
     await skipCookies(page);
     await page.goto('/services/ai-automation/');
-    await page.locator('#pricing .tier').nth(1).getByRole('link', { name: 'Get Started' }).click();
-    await expect(page).toHaveURL(/service=ai-automation&tier=lead-booking-system/);
-    await expect(page.locator('input[data-slug="ai-automation"]')).toBeChecked();
-    await expect(page.locator('input[name="tier"]')).toHaveValue('lead-booking-system');
-    await expect(page.locator('#f-details')).toHaveValue(/Lead Booking System/);
+    const tiers = page.locator('#pricing .tier');
+    await expect(tiers).toHaveCount(1);
+    await expect(tiers.locator('.badge')).toHaveCount(0);
+    expect(await page.locator('#pricing').innerText()).not.toMatch(/\$\d/);
+    await tiers.getByRole('link', { name: 'Get a Quote' }).click();
+    await expect(page).toHaveURL(/service=ai-automation&tier=custom/);
   });
 
   test('Work page lists the ads and each opens with video and screenshots', async ({ page }) => {
@@ -250,9 +263,31 @@ test.describe('keyboard and no-JavaScript visitors', () => {
     const page = await ctx.newPage();
     await page.goto('/services/ai-ads/');
     await expect(page.locator('h1')).toContainText('film shoot');
-    await expect(page.locator('#pricing .tier')).toHaveCount(3);
+    await expect(page.locator('#pricing .tier')).toHaveCount(6);
     await page.goto('/contact/');
     await expect(page.locator('form[name="enquiry"] button[type="submit"]')).toBeVisible();
     await ctx.close();
   });
+});
+
+test('work cards show a small "View case study" link, not a giant arrow', async ({ page }) => {
+  await page.goto('/work/');
+  const more = page.locator('.wk .more').first();
+  await expect(more).toHaveText(/View case study/);
+  const box = await more.locator('svg').boundingBox();
+  expect(box.width).toBeLessThan(24);
+});
+
+
+test('header pins to the top after scrolling, on desktop and phone', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('oz-cookie-choice', 'decline'));
+  await page.goto('/services/ai-ads/');
+  const head = page.locator('header.nav');
+  await expect(head).not.toHaveClass(/stuck/);
+  await page.mouse.wheel(0, 1500);
+  await expect(head).toHaveClass(/stuck/);
+  await expect.poll(async () => Math.round((await head.boundingBox()).y)).toBe(0);
+  expect((await head.boundingBox()).height).toBeLessThan(80);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(head).not.toHaveClass(/stuck/);
 });

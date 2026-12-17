@@ -25,10 +25,20 @@
   status = 301
   force = true
 
-# Old link, renamed to Book a Consultation on 2026-11-28
+# Old consultation links: the contact form now handles everything (2026-12-16)
 [[redirects]]
   from = "/book-a-call"
-  to = "/book-a-consultation"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/book-a-consultation"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/book-a-consultation/"
+  to = "/contact"
   status = 301
 
 # Sends the branded enquiry email (netlify/functions/submission-created.mjs)

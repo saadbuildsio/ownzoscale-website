@@ -192,6 +192,9 @@
 .wk-m > :not(.wk-thumb){margin-left:24px;margin-right:24px}
 .wk-m .wk-tag{margin-top:20px}
 .wk-m h2{margin-top:6px}
+.wk .more{margin-top:auto;font-size:.9rem;font-weight:700;color:var(--cobalt);display:inline-flex;gap:6px;align-items:center}
+.wk .more svg{width:15px;height:15px;transition:transform .2s}
+.wk:hover .more svg{transform:translateX(3px)}
 .wk-m .more{margin-bottom:24px;margin-top:8px}
 .wk-thumb{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
 .wk-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -219,3 +222,19 @@
 .wk-why li svg{width:18px;height:18px;color:var(--cobalt);flex:none;margin-top:4px}
 @media (max-width:860px){.wk-show{grid-template-columns:1fr;gap:28px}.wk-player{position:static;max-width:360px;margin:0 auto;width:100%}.wk-shots{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:861px) and (max-width:1100px){.wk-shots{grid-template-columns:repeat(4,1fr)}}
+
+.tier .price.q{font-size:1.35rem;letter-spacing:-.01em;color:var(--cobalt)}.tier.rec .price.q{color:#FFB224}
+.psub{margin:34px 0 18px;font-size:1.25rem}
+
+/* single package (e.g. Automation): one centred card, list in two columns on wide screens */
+.tiers.one{grid-template-columns:minmax(0,760px);justify-content:center}
+@media (min-width:760px){.tiers.one ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+.founder .photo img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+.founder picture.photo{background:none;overflow:hidden}
+/* package notes under the cards */
+.pnotes{max-width:860px;margin:30px auto 0;display:grid;gap:14px}
+.pnote{border:1px solid var(--line);border-radius:16px;padding:20px 24px;background:#fff}
+.pnote h4{font-family:var(--f-head);font-size:1rem;font-weight:800;margin-bottom:6px}
+.pnote p,.pnote li{color:var(--text2);font-size:.92rem;line-height:1.6}
+.pnote ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.terms-list{max-width:860px;margin:0 auto;padding-left:20px;display:grid;gap:8px;color:var(--text2)}

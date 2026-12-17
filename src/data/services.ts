@@ -5,7 +5,6 @@ export const services = [
     name: 'AI Ads & Creative Production',
     short: 'Professional ads without the cost of a film shoot.',
     icon: 'ads',
-    flagship: true,
     subs: ['AI Product Commercials', 'AI UGC-Style Video Ads', 'Cinematic Brand Commercials', 'AI Product Photography'],
   },
   {

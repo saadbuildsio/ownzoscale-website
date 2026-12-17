@@ -97,6 +97,23 @@ document.addEventListener('click', (e) => {
   if (!a) return;
   const href = a.getAttribute('href') || '';
   if (href.includes('wa.me')) track('whatsapp_click');
-  else if (href.startsWith('/book-a-consultation')) track('book_consultation_click');
   else if (href.startsWith('/contact')) track('discuss_project_click', { from: location.pathname });
 });
+
+// Pinned header: once you scroll past the top, a slim bar slides in so the menu is always one tap away.
+(() => {
+  const head = document.querySelector('header.nav');
+  if (!head) return;
+  const hero = head.parentElement;
+  let stuck = false;
+  const set = () => {
+    const want = window.scrollY > 140;
+    if (want === stuck) return;
+    stuck = want;
+    if (want) hero.style.paddingTop = head.offsetHeight + 'px';
+    head.classList.toggle('stuck', want);
+    if (!want) hero.style.paddingTop = '';
+  };
+  set();
+  window.addEventListener('scroll', set, { passive: true });
+})();
