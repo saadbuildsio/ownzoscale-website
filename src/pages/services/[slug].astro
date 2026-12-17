@@ -42,7 +42,7 @@ const serviceLd = {
       </div>
       {p.formats && <div class="fmt">{p.formats.map((f) => <span>{f}</span>)}</div>}
     </div>
-    <HeroVisual tag={p.visual.tag} cards={p.visual.cards} label={p.visual.label} />
+    <HeroVisual scene={({ 'ai-ads': 'ad', 'short-form-video-editing': 'edit', 'ai-automation': 'chat', 'lead-generation': 'leads', 'website-development': 'web' } as const)[p.slug as 'ai-ads'] ?? 'ad'} label={p.visual.label} />
   </div>
 
   <section class="sec"><div class="wrap two">

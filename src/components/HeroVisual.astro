@@ -1,28 +1,109 @@
 ---
 import Icon from './Icon.astro';
-type Card = { kind: 'edit' | 'chat' | 'bars'; title: string; sub: string };
-interface Props { tag?: { title: string; sub: string }; cards?: Card[]; label?: string }
-const {
-  tag = { title: 'AI Product Commercial', sub: '15 sec · 9:16' },
-  cards = [
-    { kind: 'edit', title: 'Reel edit', sub: 'Captions · Sound · Cuts' },
-    { kind: 'chat', title: 'New enquiry booked', sub: 'WhatsApp assistant' },
-    { kind: 'bars', title: 'Enquiries this month', sub: 'Lead tracking' },
-  ],
-  label = 'Illustration of a video ad on a phone with small cards for editing, bookings and lead tracking',
-} = Astro.props;
+type Scene = 'home' | 'ad' | 'edit' | 'chat' | 'leads' | 'web';
+interface Props { scene?: Scene; label?: string }
+const { scene = 'home', label = 'Example of our work: a video ad playing on a phone, with small cards for editing, bookings and lead tracking' } = Astro.props;
+const loop = { home: 9000, ad: 9000, edit: 9000, chat: 11000, leads: 10000, web: 11000 }[scene];
+const vid = scene === 'edit' ? 'edit' : 'ad';
+const capA = ['Made', 'for', 'you.'];
+const capB = ['Gold.', 'Diamond.', 'Forever.'];
 ---
-<div class="vis" role="img" aria-label={label}>
-  <div class="ring"></div><div class="sun"></div>
+<div class={`vis hv hv-${scene}`} role="img" aria-label={label} data-loop={loop}>
+  <div class="ring"></div>
   <div class="phone"><div class="screen">
-    <div class="tag"><b>{tag.title}</b>{tag.sub}</div>
-    <div class="cap"></div><div class="prod"></div><div class="shadow"></div>
-    <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></div>
+
+    {(scene === 'home' || scene === 'ad' || scene === 'edit') && <>
+      <video class="clip" muted playsinline loop preload="none" poster={`/hero/${vid}.webp`} data-src={`/hero/${vid}.mp4`} aria-hidden="true"></video>
+      <div class="rl-top"><b>{scene === 'edit' ? 'Edited Reel' : 'Product ad'}</b><span>{scene === 'edit' ? '30 sec · 9:16' : '15 sec · 9:16'}</span></div>
+      <div class="rl-bar"><i></i></div>
+    </>}
+
+    {scene === 'edit' && <div class="caps">{capA.map((w, i) => <span data-t={700 + i * 420} data-off="3900">{w}</span>)}{capB.map((w, i) => <span data-t={4100 + i * 600} data-off="8600">{w}</span>)}</div>}
+
+    {scene === 'chat' && <div class="wa-app">
+      <div class="wa-head"><span class="av">Y</span><div><b>Your Business</b><small>Assistant · online</small></div></div>
+      <div class="wa-body">
+        <p class="msg in" data-t="400">Hi, do you have a slot this week?</p>
+        <p class="typing" data-t="1300" data-off="2400"><i></i><i></i><i></i></p>
+        <p class="msg out" data-t="2400">Yes! Tuesday 11:00 AM or Thursday 3:00 PM. Which suits you?</p>
+        <p class="msg in" data-t="4200">Tuesday 11 please</p>
+        <p class="typing" data-t="4900" data-off="5800"><i></i><i></i><i></i></p>
+        <p class="msg out" data-t="5800">Done ✓ You're booked for Tue, 11:00 AM. See you then!</p>
+      </div>
+    </div>}
+
+    {scene === 'leads' && <div class="lf">
+      <div class="lf-ad"><span>Sponsored</span><small>Bright Smile Dental</small><b>Free check-up this month</b><em>Limited slots · Book in 30 seconds</em></div>
+      <div class="lf-form">
+        <b>Book your free check-up</b>
+        <label>Full name<span class="fld"><em data-t="900" data-type="Sara Ahmed"></em></span></label>
+        <label>Phone<span class="fld"><em data-t="2300" data-type="+1 555 0142"></em></span></label>
+        <span class="lf-btn" data-t="3700">Submit</span>
+        <span class="lf-done" data-t="4300"><Icon name="check" />Thanks! We'll call you today.</span>
+      </div>
+    </div>}
+
+    {scene === 'web' && <div class="site">
+      <div class="site-in">
+        <div class="s-nav"><strong>CARV</strong><span>Shop</span><span>About</span><span>Contact</span></div>
+        <div class="s-hero"><img src="/work/leather-handbag-ad/poster.webp" alt="" width="540" height="960" loading="lazy" /><div><b>Leather bags, made to last.</b><span class="s-btn">Shop the collection</span></div></div>
+        <div class="s-cards">{['shot-9', 'shot-13', 'shot-19', 'shot-7'].map((f, i) => <figure><img src={`/work/leather-handbag-ad/${f}.webp`} alt="" width="432" height="768" loading="lazy" /><figcaption>{['The Classic', 'The Daily', 'The Weekend', 'The Mini'][i]}</figcaption></figure>)}</div>
+        <div class="s-form"><b>Ask about bulk orders</b><span class="fld"><em data-t="4600" data-type="20 bags for our team"></em></span><span class="s-btn send" data-t="6300">Send enquiry</span></div>
+      </div>
+    </div>}
+
   </div></div>
-  {cards.map((c) =>
-    c.kind === 'edit' ? <div class="card c-edit"><b>{c.title}</b><small>{c.sub}</small><div class="tl"><i></i><i></i><i></i><i></i><i></i></div></div>
-    : c.kind === 'chat' ? <div class="card c-chat"><div class="row"><span class="ok"><Icon name="check" /></span><div><b>{c.title}</b><small>{c.sub}</small></div></div></div>
-    : <div class="card c-bars"><b>{c.title}</b><small>{c.sub}</small><div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:78%"></i><i style="height:100%"></i></div></div>
-  )}
-  <span class="ex">Illustration</span>
+
+  {(scene === 'home' || scene === 'edit') && <div class="card c-edit">
+    <b>{scene === 'edit' ? 'Your clips, edited' : 'Reel edit'}</b><small>Captions · Sound · Cuts</small>
+    <div class="tl"><i data-t="300"></i><i data-t="700"></i><i data-t="1100"></i><i data-t="1500"></i><i data-t="1900"></i><span class="ph"></span></div>
+  </div>}
+
+  {scene === 'ad' && <div class="card c-edit c-steps">
+    <b>Concept approved</b><small>Script · Storyboard</small>
+    <ul><li data-t="600"><Icon name="check" />Script</li><li data-t="1300"><Icon name="check" />Storyboard</li><li data-t="2000"><Icon name="check" />Final cut</li></ul>
+  </div>}
+
+  {scene === 'ad' && <div class="card c-chat c-fmt" data-t="2800">
+    <b>Ready to upload</b>
+    <div class="chips"><span data-t="3300">9:16</span><span data-t="3700">1:1</span><span data-t="4100">4:5</span></div>
+  </div>}
+
+  {(scene === 'home') && <div class="card c-chat toast" data-t="3200">
+    <div class="row"><span class="ok"><Icon name="check" /></span><div><b>New enquiry booked</b><small>WhatsApp assistant · just now</small></div></div>
+  </div>}
+
+  {scene === 'edit' && <div class="card c-chat toast" data-t="4600">
+    <div class="row"><span class="ok"><Icon name="check" /></span><div><b>Ready to post</b><small>Reels · TikTok · Shorts</small></div></div>
+  </div>}
+
+  {scene === 'chat' && <div class="card c-chat toast" data-t="6600">
+    <div class="row"><span class="ok"><Icon name="check" /></span><div><b>Consultation booked</b><small>Tue · 11:00 AM</small></div></div>
+  </div>}
+
+  {scene === 'chat' && <div class="card c-edit c-crm" data-t="7400">
+    <b>Lead added to CRM</b>
+    <dl><dt>Name</dt><dd data-t="7800">Ali Raza</dd><dt>Phone</dt><dd data-t="8100">+92 300 •••</dd><dt>Status</dt><dd data-t="8400" class="st">Booked</dd></dl>
+  </div>}
+
+  {(scene === 'home' || scene === 'leads') && <div class="card c-bars" data-t={scene === 'leads' ? 0 : 0}>
+    <b>Enquiries this month</b><small>{scene === 'leads' ? 'Example report' : 'Lead tracking'}</small>
+    <div class="cnt"><span data-count="38" data-to="39" data-t={scene === 'leads' ? 4500 : 3400}>38</span><em data-t={scene === 'leads' ? 4500 : 3400}>+1 today</em></div>
+    <div class="bars"><i style="--h:30%"></i><i style="--h:45%"></i><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:78%"></i><i style="--h:100%" data-t={scene === 'leads' ? 4500 : 3400}></i></div>
+  </div>}
+
+  {scene === 'leads' && <div class="card c-chat toast" data-t="5000">
+    <div class="row"><span class="ok"><Icon name="check" /></span><div><b>New lead received</b><small>Sent to your CRM</small></div></div>
+  </div>}
+
+  {scene === 'web' && <div class="card c-chat toast" data-t="6800">
+    <div class="row"><span class="ok"><Icon name="check" /></span><div><b>New enquiry received</b><small>Website form · just now</small></div></div>
+  </div>}
+
+  {scene === 'web' && <div class="card c-edit c-steps">
+    <b>Checked on every screen</b>
+    <ul><li data-t="600"><Icon name="check" />Phone</li><li data-t="1100"><Icon name="check" />Tablet</li><li data-t="1600"><Icon name="check" />Desktop</li></ul>
+  </div>}
+
+  <span class="ex">{scene === 'home' || scene === 'ad' || scene === 'edit' ? 'Example of our work' : 'Illustration'}</span>
 </div>
