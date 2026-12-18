@@ -1,9 +1,9 @@
 ---
 import Icon from './Icon.astro';
-type Scene = 'home' | 'ad' | 'edit' | 'chat' | 'leads' | 'web';
+type Scene = 'home' | 'ad' | 'edit' | 'chat' | 'leads' | 'web' | 'roof';
 interface Props { scene?: Scene; label?: string }
 const { scene = 'home', label = 'Example of our work: a video ad playing on a phone, with small cards for editing, bookings and lead tracking' } = Astro.props;
-const loop = { home: 9000, ad: 9000, edit: 9000, chat: 11000, leads: 10000, web: 11000 }[scene];
+const loop = { home: 9000, ad: 9000, edit: 9000, chat: 11000, leads: 10000, web: 11000, roof: 10000 }[scene];
 const vid = scene === 'edit' ? 'edit' : 'ad';
 const capA = ['Made', 'for', 'you.'];
 const capB = ['Gold.', 'Diamond.', 'Forever.'];
@@ -40,6 +40,17 @@ const capB = ['Gold.', 'Diamond.', 'Forever.'];
         <label>Phone<span class="fld"><em data-t="2300" data-type="+1 555 0142"></em></span></label>
         <span class="lf-btn" data-t="3700">Submit</span>
         <span class="lf-done" data-t="4300"><Icon name="check" />Thanks! We'll call you today.</span>
+      </div>
+    </div>}
+
+    {scene === 'roof' && <div class="lf">
+      <div class="lf-ad roof-ad"><span>Sponsored · 15 miles near you</span><small>Summit Roofing Co.</small><b>Roof leak? Free quote in 24 hours</b><em>Local, licensed and insured</em></div>
+      <div class="lf-form">
+        <b>Get your free roof quote</b>
+        <label>Name<span class="fld"><em data-t="800" data-type="Mike Johnson"></em></span></label>
+        <label>Address<span class="fld"><em data-t="2000" data-type="12 Oak Street"></em></span></label>
+        <span class="lf-btn" data-t="3400">Get Quote</span>
+        <span class="lf-done" data-t="3900"><Icon name="check" />Thanks! We'll call you shortly.</span>
       </div>
     </div>}
 
@@ -96,6 +107,16 @@ const capB = ['Gold.', 'Diamond.', 'Forever.'];
     <div class="row"><span class="ok"><Icon name="check" /></span><div><b>New lead received</b><small>Sent to your CRM</small></div></div>
   </div>}
 
+  {scene === 'roof' && <div class="card c-chat toast sms" data-t="4500">
+    <div class="row"><span class="ok"><Icon name="mail" /></span><div><b>New quote request</b><small>Mike J. · 12 Oak St · Roof leak · just now</small></div></div>
+  </div>}
+
+  {scene === 'roof' && <div class="card c-bars" data-t="0">
+    <b>Quote requests</b><small>This month · example</small>
+    <div class="cnt"><span data-count="14" data-to="15" data-t="4500">14</span><em data-t="4500">+1 today</em></div>
+    <div class="bars"><i style="--h:30%"></i><i style="--h:45%"></i><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:78%"></i><i style="--h:100%" data-t="4500"></i></div>
+  </div>}
+
   {scene === 'web' && <div class="card c-chat toast" data-t="6800">
     <div class="row"><span class="ok"><Icon name="check" /></span><div><b>New enquiry received</b><small>Website form · just now</small></div></div>
   </div>}
@@ -105,5 +126,5 @@ const capB = ['Gold.', 'Diamond.', 'Forever.'];
     <ul><li data-t="600"><Icon name="check" />Phone</li><li data-t="1100"><Icon name="check" />Tablet</li><li data-t="1600"><Icon name="check" />Desktop</li></ul>
   </div>}
 
-  <span class="ex">{scene === 'home' || scene === 'ad' || scene === 'edit' ? 'Example of our work' : 'Illustration'}</span>
+  <span class="ex">{scene === 'home' || scene === 'ad' || scene === 'edit' ? 'Example of our work' : 'Illustration (example business)'}</span>
 </div>

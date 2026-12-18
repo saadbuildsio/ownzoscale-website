@@ -258,3 +258,11 @@
 .grp-head .grp-num{font-size:2.4rem;line-height:1;opacity:1}
 .grp-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:12px}
 .sv-top .sv-name{font-size:1.35rem;font-weight:800;line-height:1.2}
+.rf-plan{max-width:520px;margin:0 auto;border-radius:22px;padding:34px 30px;display:grid;gap:12px}
+.rf-plan ul{list-style:none;padding:0;margin:6px 0;display:grid;gap:9px}
+.rf-plan li{display:flex;gap:9px;align-items:flex-start}
+.rf-plan li svg{width:18px;height:18px;color:var(--cobalt);flex:none;margin-top:3px}
+.rf-plan .price{font-family:var(--f-head);font-weight:800;font-size:1.4rem;margin:0}
+.rf-plan .small{font-size:.85rem;color:rgba(255,255,255,.75);margin:0}
+.rf-plan .btn{justify-self:start}
+.rf-plan .badge{justify-self:start}

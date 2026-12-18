@@ -64,7 +64,7 @@ test.describe('every page', () => {
     const sm = await (await request.get('/sitemap.xml')).text();
     expect(sm).toContain('https://ownzoscale.com/services/ai-ads/');
     expect(sm).not.toContain('thank-you');
-    expect((sm.match(/<loc>/g) || []).length).toBe(16);
+    expect((sm.match(/<loc>/g) || []).length).toBe(17);
     expect(sm).not.toContain('book-a-consultation');
     expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://ownzoscale.com/sitemap.xml');
   });

@@ -162,3 +162,6 @@
 .hv-web .c-steps{top:250px;left:-10px}
 .hv.still .tl .ph{display:none}
 @media (max-width:640px){.hv .c-fmt,.hv-web .c-steps{top:auto;bottom:6px}.hv .c-crm{display:none}}
+.hv .roof-ad{background:#7A2E1D;padding-top:40px}
+.hv-roof .toast{top:120px;width:210px}
+.hv-roof .c-bars{left:-14px;bottom:6px}
