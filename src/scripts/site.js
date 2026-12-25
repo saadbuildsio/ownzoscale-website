@@ -117,3 +117,27 @@ document.addEventListener('click', (e) => {
   set();
   window.addEventListener('scroll', set, { passive: true });
 })();
+
+// Hero visual: a short scripted scene that plays like a real screen recording, then loops.
+document.querySelectorAll('.hv').forEach((vis) => {
+  const loop = +vis.dataset.loop || 9000;
+  const steps = [...vis.querySelectorAll('[data-t]')];
+  const video = vis.querySelector('video[data-src]');
+  const typeIn = (el) => { const txt = el.dataset.type; let i = 0; el.textContent = ''; const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) { clearInterval(t); el.classList.add('done'); } }, 70); timers.push(t); };
+  let timers = [], running = false;
+  const reset = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; steps.forEach((el) => { el.classList.remove('on', 'off', 'done'); if (el.dataset.type) el.textContent = ''; if (el.dataset.count) el.textContent = el.dataset.count; }); vis.classList.remove('play'); };
+  const run = () => {
+    reset(); void vis.offsetWidth; vis.classList.add('play');
+    steps.forEach((el) => {
+      timers.push(setTimeout(() => { el.classList.add('on'); if (el.dataset.type) typeIn(el); if (el.dataset.to) el.textContent = el.dataset.to; }, +el.dataset.t));
+      if (el.dataset.off) timers.push(setTimeout(() => el.classList.add('off'), +el.dataset.off));
+    });
+    timers.push(setTimeout(() => running && run(), loop));
+  };
+  if (reduce) { steps.forEach((el) => { el.classList.add('on'); if (el.dataset.off) el.classList.add('off'); if (el.dataset.type) el.textContent = el.dataset.type; if (el.dataset.to) el.textContent = el.dataset.to; }); vis.classList.add('play', 'still'); return; }
+  const start = () => { if (video && !video.src) video.src = video.dataset.src; video?.play().catch(() => {}); if (!running) { running = true; run(); } };
+  const stop = () => { running = false; video?.pause(); reset(); };
+  const io = new IntersectionObserver((e) => (e[0].isIntersecting ? start() : stop()), { threshold: 0.25 });
+  const go = () => io.observe(vis);
+  'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600);
+});

@@ -1,5 +1,6 @@
-// The five services, in the approved order. Used by the menu, footer, cards and forms.
-export const services = [
+// All services, in the approved order. Used by the menu, footer, cards and forms.
+// hidden: kept in the code but not shown on the site for now (Saad, 2026-12-25: focus on 3 services first).
+export const services: { slug: string; name: string; short: string; icon: string; subs: string[]; hidden?: boolean }[] = [
   {
     slug: 'ai-ads',
     name: 'AI Ads & Creative Production',
@@ -19,10 +20,11 @@ export const services = [
     name: 'AI Automation & Agents',
     short: 'Reply, qualify and book leads, any time of day.',
     icon: 'auto',
-    subs: ['AI Receptionists', 'WhatsApp & Website AI Assistants', 'Lead Qualification & Booking', 'CRM & Workflow Automation', 'Custom AI Automations'],
+    subs: ['AI Receptionists', 'WhatsApp & Website AI Assistants', 'Lead Qualification & Booking', 'CRM & Workflow Automation', 'Custom AI Automations', 'AI Lead Engine: ads + AI call-back'],
   },
   {
     slug: 'lead-generation',
+    hidden: true,
     name: 'Lead Generation',
     short: 'Meta and Google campaigns built for enquiries.',
     icon: 'lead',
@@ -30,9 +32,13 @@ export const services = [
   },
   {
     slug: 'website-development',
+    hidden: true,
     name: 'Website Development & Landing Pages',
     short: 'Fast, clear sites that get people to contact you.',
     icon: 'web',
     subs: ['Business Websites', 'Landing Pages & Funnels', 'E-commerce Stores', 'Speed & Technical SEO'],
   },
 ];
+
+// The services shown on the site right now.
+export const activeServices = services.filter((s) => !s.hidden);

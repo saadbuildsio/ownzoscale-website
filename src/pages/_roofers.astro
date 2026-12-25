@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import Icon from '../components/Icon.astro';
+import CTABox from '../components/CTABox.astro';
+import SectionHead from '../components/SectionHead.astro';
+
+const quote = '/contact?service=lead-generation&tier=roofer-lead-engine';
+const pains = [
+  'Slow weeks between storms and referrals',
+  'Paying for shared leads that 4 other roofers also call',
+  'No time to film, post or run ads while you are on roofs',
+  'Leads going cold because nobody called back fast enough',
+];
+const included = [
+  { icon: 'ads', title: '4 local video ads every month', text: 'We turn your own job-site photos and clips into short video ads: before and after, crew at work, finished roofs. Real jobs build trust faster than stock footage.' },
+  { icon: 'web', title: 'A fast quote page', text: 'A simple, mobile-first page with one clear "Get Quote" button. Homeowners leave their name, phone and address in under a minute.' },
+  { icon: 'lead', title: 'Local Facebook & Instagram ads', text: 'We show your ads to homeowners within 15 to 20 miles of your area who need a repair or a new roof. We manage and improve them every week.' },
+  { icon: 'auto', title: 'Instant lead alerts', text: 'Every request goes straight to your phone and email the moment it comes in, so you call while the homeowner is still looking.' },
+];
+const steps: [string, string][] = [
+  ['Send us your photos and clips', 'Share what you already have from past jobs. A short chat about your area and the jobs you want most is all we need.'],
+  ['We build your ads and quote page', 'You get your first video ads and your quote page to check and approve.'],
+  ['Your ads go live', 'We launch to homeowners in your service area and watch the results closely in the first weeks.'],
+  ['Quote requests reach your phone', 'You call, quote and win the job. We report each month on what came in and what we are improving.'],
+];
+const compare = [
+  ['Who gets the lead', 'Shared with other roofers', 'Only you'],
+  ['Whose brand the homeowner sees', 'The lead website', 'Your company'],
+  ['Ads made from your real jobs', 'No', 'Yes, 4 every month'],
+  ['Speed of the alert', 'Varies', 'Instant, to your phone'],
+];
+const faqs: [string, string][] = [
+  ['Do you guarantee a number of leads?', "No honest agency can. Results depend on your area, season and ad budget. We'll give you a realistic estimate before we start, and we report every month on exactly what came in."],
+  ['How much should I spend on ads?', 'Your ad budget is paid directly to Meta (Facebook) and stays in your control. For roofing we usually suggest starting around $1,000 to $1,500 a month, and we will advise you based on your area.'],
+  ['Which areas do you work with?', 'Roofing and exterior contractors in the US, UK, Canada and Australia.'],
+  ['Do I need to join long meetings?', 'No. Everything runs over chat and email. You approve the ads and the page, and we handle the rest.'],
+  ['Do I need new photos or videos?', 'Usually not. Photos and phone clips from past jobs are enough. If you have very little, we will tell you exactly what to film on your next job.'],
+  ['Who owns the ads and the page?', 'You do. The videos and the quote page are yours to keep.'],
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<BaseLayout title="Roofer Lead Engine | More Roof Quote Requests | OwnzoScale" description="Done-for-you local video ads, a fast quote page and instant lead alerts for roofing and exterior contractors in the US, UK, Canada and Australia.">
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(faqLd)} /></Fragment>
+  <div slot="hero" class="wrap hero-grid">
+    <div>
+      <span class="pill">For roofing &amp; exterior contractors</span>
+      <h1>More roof quote requests. <em>Less chasing.</em></h1>
+      <p class="sub">We turn your job-site photos into local video ads, send homeowners to a fast quote page, and text you every new request the moment it comes in.</p>
+      <div class="ctas"><a class="btn btn-p" href={quote}>Get a Free Lead Plan <Icon name="arrow" /></a><a class="btn btn-s" href="#how">See How It Works</a></div>
+      <div class="trust"><span><Icon name="check" />Built only for roofers</span><span><Icon name="check" />Leads only you get</span><span><Icon name="check" />No long meetings</span></div>
+    </div>
+    <HeroVisual scene="roof" label="Illustration: a homeowner fills in a roof quote form and the roofer gets an instant alert" />
+  </div>
+
+  <section class="sec"><div class="wrap two">
+    <div><h2>Good roofers shouldn't depend on luck for work.</h2>
+      <p>Most roofing companies win jobs from referrals, storms and door knocking. That works, until it doesn't. Then you end up buying shared leads or waiting for the phone to ring.</p>
+      <p>The Roofer Lead Engine gives you a steady flow of homeowners asking you for a quote, in your area, under your own name.</p></div>
+    <div class="lb cc"><h3>Sound familiar?</h3><ul>{pains.map((x) => <li><Icon name="check" /><span>{x}</span></li>)}</ul></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <SectionHead title="Everything is done for you" text="One monthly service. Four parts that work together." />
+    <div class="g2">{included.map((c) => <div class="mk cc" tabindex="0"><span class="ic"><Icon name={c.icon as any} /></span><h3>{c.title}</h3><p>{c.text}</p></div>)}</div>
+  </div></section>
+
+  <section class="sec" id="how"><div class="wrap">
+    <SectionHead title="How it works" text="Simple for you. All handled over chat and email." />
+    <ol class="steps">{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap two">
+    <div><h2>Your leads. Not shared leads.</h2><p>Lead websites sell the same homeowner to several roofers, and the fastest caller wins. Our ads run under your company name, so every request is yours alone.</p></div>
+    <div class="cmp"><table>
+      <thead><tr><th><span class="sr-only">Compared</span></th><th>Shared lead sites</th><th>Roofer Lead Engine</th></tr></thead>
+      <tbody>{compare.map((r) => <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+  </div></section>
+
+  <section class="sec" style="background:var(--mist)"><div class="wrap">
+    <SectionHead title="One simple monthly plan" text="No packages to compare. One plan, quoted for your area." />
+    <div class="tier rec cc rf-plan">
+      <span class="badge">Founding client spots open</span>
+      <h3>Roofer Lead Engine</h3>
+      <p class="price">Monthly, custom quote</p>
+      <ul>
+        <li><Icon name="check" />4 local video ads every month</li>
+        <li><Icon name="check" />Fast, mobile-first quote page</li>
+        <li><Icon name="check" />Local Facebook &amp; Instagram ads, managed weekly</li>
+        <li><Icon name="check" />Instant lead alerts to your phone and email</li>
+        <li><Icon name="check" />Monthly report in plain English</li>
+      </ul>
+      <p class="small">Ad budget is paid directly to Meta and stays in your control.</p>
+      <a class="btn btn-p" href={quote}>Get a Free Lead Plan <Icon name="arrow" /></a>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <SectionHead title="Questions roofers ask us" />
+    <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </div></section>
+
+  <CTABox title="Want more roof jobs next month?" text="Tell us your area and the jobs you want more of. We'll send you a free lead plan." primary={{ label: 'Get a Free Lead Plan', href: quote }} />
+</BaseLayout>

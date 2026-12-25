@@ -2,11 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import CTABox from '../components/CTABox.astro';
-import { services } from '../data/services';
+import { activeServices as services } from '../data/services';
 import { projects } from '../data/projects';
 const labels: Record<string, string> = { 'ai-ads': 'AI Ads', 'short-form-video-editing': 'Video Editing', 'ai-automation': 'Automation', 'lead-generation': 'Lead Generation', 'website-development': 'Websites' };
 ---
-<BaseLayout title="Our Work | OwnzoScale" description="AI ads, short-form videos, automations and websites made by OwnzoScale.">
+<BaseLayout title="Our Work | OwnzoScale" description="AI ads, short-form videos and AI automations made by OwnzoScale.">
   <div slot="hero" class="wrap page-hero">
     <span class="pill">Our work</span>
     <h1>Work that <em>speaks for itself.</em></h1>

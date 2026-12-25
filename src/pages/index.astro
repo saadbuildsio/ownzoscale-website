@@ -4,7 +4,7 @@ import HeroVisual from '../components/HeroVisual.astro';
 import Icon from '../components/Icon.astro';
 import CTABox from '../components/CTABox.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { services } from '../data/services';
+import { activeServices as services } from '../data/services';
 
 const steps = [
   { icon: 'talk', title: 'Tell us about your business', text: "Share what's working and what isn't." },
@@ -13,13 +13,13 @@ const steps = [
   { icon: 'grow', title: 'Launch and improve', text: 'We deliver and keep improving what works.' },
 ];
 const promises = [
-  { icon: 'own', title: 'You own everything', text: 'Videos, websites and automations are yours once paid for. Accounts are set up in your name.' },
+  { icon: 'own', title: 'You own everything', text: 'Videos, ads and automations are yours once paid for. Accounts are set up in your name.' },
   { icon: 'price', title: 'Clear prices, upfront', text: 'You know the cost and timeline before any work begins.' },
   { icon: 'honest', title: 'Honest advice', text: "If something won't help your business, we'll tell you." },
   { icon: 'rev', title: 'Revisions on ads', text: 'Every ad includes up to 2 rounds of changes.' },
 ];
 const faqs = [
-  ['What does OwnzoScale do?', 'We help businesses get more customers. We make AI video ads and product visuals, edit short-form videos, set up AI assistants and automations, run lead campaigns on Meta and Google, and build websites.'],
+  ['What does OwnzoScale do?', 'We help businesses get more customers. We make AI video ads and product visuals, edit short-form videos, and build AI agents and automations, including our AI Lead Engine that brings in leads and calls every one back.'],
   ['Do I have to buy a package?', "No. You can hire us for one service or combine a few. We'll recommend only what makes sense for your business."],
   ['Where are you based? Do you work with clients abroad?', "We're based in Pakistan and work with businesses in any country. Everything is handled online."],
   ['How much does it cost?', 'It depends on what you need. Each service has clear packages, and after a short chat we send you a fixed quote before any work starts.'],
@@ -27,8 +27,8 @@ const faqs = [
 ];
 ---
 <BaseLayout
-  title="OwnzoScale | AI Ads, Video Editing, Automation & Websites"
-  description="OwnzoScale makes AI video ads, edits short-form videos, builds automations and websites, and runs lead campaigns for businesses that want more customers."
+  title="OwnzoScale | AI Ads, Video Editing & AI Automation"
+  description="OwnzoScale makes AI video ads, edits short-form videos and builds AI agents and automations for businesses that want more customers."
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'OwnzoScale', url: 'https://ownzoscale.com', logo: 'https://ownzoscale.com/android-chrome-512.png', slogan: 'We build what your business actually needs.', founder: { '@type': 'Person', name: 'Saad' } })} />
@@ -37,7 +37,7 @@ const faqs = [
     <div>
       <span class="pill">AI Creative &amp; Growth Agency</span>
       <h1>Make your business <em>impossible to ignore.</em></h1>
-      <p class="sub">We create attention-grabbing ads and videos, generate leads, build smarter business systems and design websites that help businesses stand out, connect with customers and grow.</p>
+      <p class="sub">We create attention-grabbing AI ads and videos, and build AI systems that bring in leads and follow up for you, so your business stands out and grows.</p>
       <div class="ctas"><a class="btn btn-p" href="/contact">Discuss Your Project <Icon name="arrow" /></a><a class="btn btn-s" href="/services">Our Services</a></div>
       <div class="trust"><span><Icon name="check" />You own everything we make</span><span><Icon name="check" />Fixed quotes upfront</span><span><Icon name="check" />No pressure to buy more</span></div>
     </div>
@@ -59,7 +59,7 @@ const faqs = [
     <div>
       <h2>You don't need more services. You need the right ones.</h2>
       <p>Most businesses aren't short on marketing options. They're short on time, and tired of paying for things that don't move the needle.</p>
-      <p>First we look at where you're losing customers or time. Then we recommend what will actually help, whether that's better ads, faster replies, or a website that finally works. Nothing extra.</p>
+      <p>First we look at where you're losing customers or time. Then we recommend what will actually help, whether that's better ads, scroll-stopping videos or faster replies to every lead. Nothing extra.</p>
     </div>
     <div class="quote">"We're not here to sell you everything. We're here to build <span>what your business needs.</span>"<small>Saad, Founder of OwnzoScale</small></div>
   </div></section>

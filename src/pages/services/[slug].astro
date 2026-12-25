@@ -6,11 +6,11 @@ import CTABox from '../../components/CTABox.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import PricingTiers from '../../components/PricingTiers.astro';
 import { servicePages } from '../../data/serviceContent';
-import { services } from '../../data/services';
-import { pricesFor } from '../../data/pricing';
+import { services, activeServices } from '../../data/services';
+import { pricesFor, setId } from '../../data/pricing';
 
 export function getStaticPaths() {
-  return servicePages.map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
+  return servicePages.filter((p) => activeServices.some((s) => s.slug === p.slug)).map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
 }
 const { page: p } = Astro.props;
 const svc = services.find((s) => s.slug === p.slug)!;
@@ -42,8 +42,23 @@ const serviceLd = {
       </div>
       {p.formats && <div class="fmt">{p.formats.map((f) => <span>{f}</span>)}</div>}
     </div>
-    <HeroVisual tag={p.visual.tag} cards={p.visual.cards} label={p.visual.label} />
+    <HeroVisual scene={({ 'ai-ads': 'ad', 'short-form-video-editing': 'edit', 'ai-automation': 'chat', 'lead-generation': 'leads', 'website-development': 'web' } as const)[p.slug as 'ai-ads'] ?? 'ad'} label={p.visual.label} />
   </div>
+
+  {p.paths && (
+    <section class="sec paths-sec" id="paths"><div class="wrap">
+      <SectionHead title={p.paths.heading} text={p.paths.intro} />
+      <div class="paths">{p.paths.list.map((x, i) => (
+        <div class="path cc">
+          <span class="path-tag">{x.tag}</span>
+          <h3><span class="path-n">{i + 1}</span>{x.title}</h3>
+          <p>{x.text}</p>
+          <ul>{x.points.map((pt) => <li><Icon name="check" /><span>{pt}</span></li>)}</ul>
+          <div class="path-btns"><a class="btn btn-p" href={x.primary.href}>{x.primary.label} <Icon name="arrow" /></a><a class="btn btn-s" href={x.secondary.href}>{x.secondary.label}</a></div>
+        </div>
+      ))}</div>
+    </div></section>
+  )}
 
   <section class="sec"><div class="wrap two">
     <div><h2>{p.problem.heading}</h2>{p.problem.paras.map((t) => <p>{t}</p>)}</div>
@@ -97,7 +112,7 @@ const serviceLd = {
 
   <section class="sec" id="pricing" style="background:var(--mist)"><div class="wrap">
     <SectionHead title="Packages" text="Pick a starting point. Tell us what you need and we'll send a clear, fixed quote before any work begins." />
-    {priceSets.map((set, i) => <>{priceSets.length > 1 && <h3 class="psub">{set.title}</h3>}<PricingTiers set={set} showNotes={i === priceSets.length - 1} /></>)}
+    {priceSets.map((set, i) => <>{priceSets.length > 1 && <h3 class="psub" id={setId(set)}>{set.title}</h3>}<PricingTiers set={set} showNotes={i === priceSets.length - 1 || set.service === 'ai-automation'} /></>)}
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -107,7 +122,7 @@ const serviceLd = {
 
   <section class="sec" style="padding-top:0"><div class="wrap">
     <SectionHead title="Works well with" />
-    <div class="rel">{p.related.map((r) => { const s = svcByslug(r.slug); return (
+    <div class="rel">{p.related.filter((r) => activeServices.some((a) => a.slug === r.slug)).map((r) => { const s = svcByslug(r.slug); return (
       <a class="cc" href={`/services/${s.slug}`}><span class="ic"><Icon name={s.icon as any} /></span><span><b>{s.name}</b><small>{r.text}</small></span></a>
     ); })}</div>
   </div></section>

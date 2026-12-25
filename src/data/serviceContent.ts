@@ -11,6 +11,7 @@ export type ServicePageContent = {
   primary: Btn;
   secondary: Btn;
   formats?: string[];
+  paths?: { heading: string; intro: string; list: { tag: string; title: string; text: string; points: string[]; primary: Btn; secondary: Btn }[] };
   visual: { tag: { title: string; sub: string }; cards: { kind: 'edit' | 'chat' | 'bars'; title: string; sub: string }[]; label: string };
   problem: { heading: string; paras: string[] };
   compare?: { cols: [string, string]; rows: [string, string, string][] };
@@ -64,7 +65,7 @@ export const servicePages: ServicePageContent[] = [
       ['Who owns the ads?', 'You do. Once paid for, you can use them anywhere: ads, website, social media.'],
       ['Do you also run the ads?', 'We can. Our Lead Generation service runs Meta and Google campaigns. You can also run them yourself.'],
     ],
-    related: [{ slug: 'short-form-video-editing', text: 'Turn your own footage into Reels and Shorts too.' }, { slug: 'lead-generation', text: 'Put your new ads in front of the right people.' }],
+    related: [{ slug: 'short-form-video-editing', text: 'Turn your own footage into Reels and Shorts too.' }, { slug: 'ai-automation', text: 'Get leads from your ads called back in minutes.' }],
     cta: { heading: 'Have a product or offer that needs a great ad?', text: "Tell us what you're selling and where you want to advertise. We'll suggest the best format for your goal.", primary: contact('Discuss Your Ad Project', 'ai-ads') },
   },
   {
@@ -98,7 +99,7 @@ export const servicePages: ServicePageContent[] = [
       ['Do you use copyrighted music?', "We use music that is safe to use on each platform, so your videos aren't muted or taken down."],
       ['Can I order just a few videos?', 'Yes. Monthly plans give the best value, but one-off projects are available on request.'],
     ],
-    related: [{ slug: 'ai-ads', text: 'Need ads made from scratch? We create them with AI.' }, { slug: 'lead-generation', text: 'Turn your best videos into lead campaigns.' }],
+    related: [{ slug: 'ai-ads', text: 'Need ads made from scratch? We create them with AI.' }, { slug: 'ai-automation', text: 'Turn viewers into booked appointments automatically.' }],
     cta: { heading: 'Stop letting good footage sit in your phone.', text: "Tell us what you film and how often you want to post. We'll suggest the right plan.", primary: contact('Discuss Your Editing Project', 'short-form-video-editing') },
   },
   {
@@ -106,9 +107,13 @@ export const servicePages: ServicePageContent[] = [
     seoTitle: 'AI Receptionist, WhatsApp Assistant & Business Automation | OwnzoScale',
     description: 'AI assistants that answer enquiries on WhatsApp and your website, qualify leads and book appointments, plus CRM and workflow automation that saves your team time.',
     h1: ['Never leave an enquiry', 'waiting again.'],
-    sub: 'We set up AI assistants that reply to your customers in seconds, ask the right questions and book appointments, plus automations that take repetitive admin off your team.',
+    sub: 'We set up AI assistants that reply to your customers in seconds, ask the right questions and book appointments, plus automations that take repetitive admin off your team. Want the leads too? Our AI Lead Engine brings them in and calls every one back.',
     primary: contact('Discuss Your Project', 'ai-automation'),
-    secondary: call,
+    secondary: { label: 'Which One Do I Need?', href: '#paths' },
+    paths: { heading: 'Which one do you need?', intro: 'Pick the option that sounds like your business. Not sure? Tell us and we will point you to the right one.', list: [
+      { tag: 'Custom quote', title: 'Custom AI Agent or Automation', text: 'You know what you want automated. We build it around your business.', points: ['Missed-call callback and AI receptionist', 'WhatsApp, Instagram and website assistants', 'Bookings, reminders and follow-ups', 'CRM updates, reports and admin workflows'], primary: { label: 'Get a Custom Quote', href: '/contact?service=ai-automation&tier=custom' }, secondary: { label: 'See What Is Included', href: '#ai-automation' } },
+      { tag: 'Monthly package', title: 'AI Lead Engine', text: 'You want more customers. We bring in the leads and our AI calls every one back.', points: ['We run your Meta and Google ads', 'Our AI voice agent calls each new lead within minutes', 'It qualifies them and books or confirms the appointment', 'Automatic follow-up if they do not answer, all saved to your CRM'], primary: { label: 'See the Package', href: '#ai-lead-engine' }, secondary: { label: 'Get Started', href: '/contact?service=ai-automation&tier=ai-lead-engine' } },
+    ] },
     visual: { tag: { title: 'WhatsApp assistant', sub: 'Example conversation' }, cards: [{ kind: 'chat', title: 'Consultation booked', sub: 'Tue · 11:00 AM' }, { kind: 'edit', title: 'Lead added to CRM', sub: 'Name · Phone · Budget' }], label: 'Illustration of an AI assistant replying to an enquiry and booking an appointment' },
     problem: { heading: 'Every slow reply is a customer who might go elsewhere.', paras: ["Messages come in while you're with a client, driving, or asleep. By the time you reply, some people have already booked with someone else. And your team spends hours copying details between apps, sending reminders and answering the same questions.", 'Automation handles the repetitive part, so you and your team can focus on the work that needs a person.'] },
     aside: { title: 'What automation can take off your plate', items: ['Replying to common questions', 'Collecting names and contact details', 'Booking calls and appointments', 'Adding leads to your CRM or sheet', 'Sending follow-ups and reminders'] },
@@ -131,8 +136,11 @@ export const servicePages: ServicePageContent[] = [
       ['Which apps can it connect to?', "WhatsApp, website chat, calendars, email, spreadsheets and most popular CRMs. Tell us what you use and we'll confirm."],
       ['Are there monthly costs after setup?', 'Some tools charge a small monthly fee (for example, messaging or AI usage). We tell you exactly what they are before you start.'],
       ['Is my customer data safe?', 'We use trusted platforms, set accounts up in your name, and only collect the information the system needs.'],
+      ['How is the AI Lead Engine different from normal lead generation?', 'Most agencies stop at getting the lead. We also call every lead back within minutes with an AI voice agent, book or confirm the appointment, follow up if they do not answer, and save everything to your CRM.'],
+      ['Who does the AI call?', 'Only people who filled in your form or asked to be contacted. We never cold-call strangers.'],
+      ['Do you guarantee a number of leads or bookings?', 'No. Results depend on your market, offer and ad budget. We agree clear targets with you and report every month on leads, calls and bookings.'],
     ],
-    related: [{ slug: 'lead-generation', text: 'Bring in more enquiries for your assistant to answer.' }, { slug: 'website-development', text: 'Add an assistant to a fast, clear website.' }],
+    related: [{ slug: 'ai-ads', text: 'Fresh ad creative for your AI Lead Engine campaigns.' }, { slug: 'short-form-video-editing', text: 'Turn your own footage into Reels that bring in enquiries.' }],
     cta: { heading: 'How many enquiries are waiting for a reply right now?', text: "Tell us how enquiries work today and we'll show you what could be automated in your business, and what's better left to a person.", primary: contact('Discuss Your Project', 'ai-automation') },
   },
   {

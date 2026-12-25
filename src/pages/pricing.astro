@@ -4,8 +4,9 @@ import Icon from '../components/Icon.astro';
 import CTABox from '../components/CTABox.astro';
 import SectionHead from '../components/SectionHead.astro';
 import PricingTiers from '../components/PricingTiers.astro';
-import { pricing, setId, generalTerms } from '../data/pricing';
-import { services } from '../data/services';
+import { visiblePricing, setId, generalTerms } from '../data/pricing';
+import { services, activeServices } from '../data/services';
+const pricing = visiblePricing(activeServices.map((s) => s.slug));
 import { terms } from '../data/site';
 const nameOf = (p: { service: string; title?: string }) => p.title || services.find((s) => s.slug === p.service)!.name;
 const faqs: [string, string][] = [
@@ -15,7 +16,7 @@ const faqs: [string, string][] = [
   ['Can I cancel a monthly plan?', terms.cancellation],
 ];
 ---
-<BaseLayout title="Packages & Pricing | OwnzoScale" description="Packages for AI video ads, static ads, short-form video editing, AI automation, lead generation and websites. Tell us what you need and get a fixed quote before any work starts.">
+<BaseLayout title="Packages & Pricing | OwnzoScale" description="Packages for AI video ads, static ads, short-form video editing, custom AI automation and the AI Lead Engine. Tell us what you need and get a fixed quote before any work starts.">
   <div slot="hero" class="wrap page-hero">
     <span class="pill">Pricing</span>
     <h1>Let's find the right fit <em>for your business.</em></h1>

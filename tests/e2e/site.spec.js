@@ -64,7 +64,7 @@ test.describe('every page', () => {
     const sm = await (await request.get('/sitemap.xml')).text();
     expect(sm).toContain('https://ownzoscale.com/services/ai-ads/');
     expect(sm).not.toContain('thank-you');
-    expect((sm.match(/<loc>/g) || []).length).toBe(16);
+    expect((sm.match(/<loc>/g) || []).length).toBe(14);
     expect(sm).not.toContain('book-a-consultation');
     expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://ownzoscale.com/sitemap.xml');
   });
@@ -89,7 +89,7 @@ test.describe('header and footer', () => {
       await expect(panel.locator('.m-cards')).toBeHidden();
       await tog.click();
       await expect(tog).toHaveAttribute('aria-expanded', 'true');
-      await expect(panel.locator('.m-card')).toHaveCount(5);
+      await expect(panel.locator('.m-card')).toHaveCount(3);
       await expect(panel.locator('.m-card').first()).toBeVisible();
       await tog.click();
       await expect(panel.locator('.m-cards')).toBeHidden();
@@ -101,8 +101,8 @@ test.describe('header and footer', () => {
       await expect(panel).toBeHidden();
       await btn.click();
       await panel.locator('.m-tog').click();
-      await panel.getByRole('link', { name: /Lead Generation/ }).click();
-      await expect(page).toHaveURL(/\/services\/lead-generation/);
+      await panel.getByRole('link', { name: /AI Automation/ }).click();
+      await expect(page).toHaveURL(/\/services\/ai-automation/);
       // fully visible on a short inner page too (it used to get cut off)
       await page.locator('.menu-btn').click();
       const box = await panel.boundingBox();
@@ -113,8 +113,8 @@ test.describe('header and footer', () => {
     } else {
       await expect(btn).toBeHidden();
       await page.locator('.has-drop > a').hover();
-      await page.locator('.drop').getByRole('link', { name: 'Lead Generation' }).click();
-      await expect(page).toHaveURL(/\/services\/lead-generation/);
+      await page.locator('.drop').getByRole('link', { name: 'AI Automation & Agents' }).click();
+      await expect(page).toHaveURL(/\/services\/ai-automation/);
     }
   });
 
@@ -173,18 +173,20 @@ test.describe('page features', () => {
     await page.goto('/pricing/');
     await expect(page.locator('.ppanel:visible')).toHaveCount(1);
     await expect(page.locator('#ai-ads')).toBeVisible();
-    await page.getByRole('tab', { name: 'Websites' }).click();
-    await expect(page.locator('#website-development')).toBeVisible();
+    await page.getByRole('tab', { name: 'Video Editing' }).click();
+    await expect(page.locator('#short-form-video-editing')).toBeVisible();
     await expect(page.locator('#ai-ads')).toBeHidden();
-    await page.goto('/pricing/#lead-generation');
-    await expect(page.locator('#lead-generation')).toBeVisible();
+    await page.goto('/pricing/#ai-lead-engine');
+    await expect(page.locator('#ai-lead-engine')).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Websites' })).toHaveCount(0);
+    await expect(page.getByRole('tab', { name: 'Lead Generation' })).toHaveCount(0);
     await page.goto('/pricing/#bad-tab');
     await expect(page.locator('#ai-ads')).toBeVisible();
   });
 
   test('each service page shows packages with the middle one Most Popular and no prices', async ({ page }) => {
     await skipCookies(page);
-    for (const s of ['ai-ads', 'short-form-video-editing', 'lead-generation', 'website-development']) {
+    for (const s of ['ai-ads', 'short-form-video-editing']) {
       await page.goto(`/services/${s}/`);
       const tiers = page.locator('#pricing .tiers').first().locator('.tier');
       await expect(tiers).toHaveCount(3);
@@ -197,23 +199,31 @@ test.describe('page features', () => {
 
   test('"Get a Quote" on a tier pre-fills the contact form', async ({ page }) => {
     await skipCookies(page);
-    await page.goto('/services/lead-generation/');
-    await page.locator('#pricing .tier').nth(1).getByRole('link', { name: 'Get a Quote' }).click();
-    await expect(page).toHaveURL(/service=lead-generation&tier=meta-ads/);
-    await expect(page.locator('input[data-slug="lead-generation"]')).toBeChecked();
-    await expect(page.locator('input[name="tier"]')).toHaveValue('meta-ads');
-    await expect(page.locator('#f-details')).toHaveValue(/Meta Ads/);
+    await page.goto('/services/short-form-video-editing/');
+    const tier = page.locator('#pricing .tier').nth(1);
+    const id = (await tier.getByRole('link', { name: 'Get a Quote' }).getAttribute('href')).split('tier=')[1];
+    await tier.getByRole('link', { name: 'Get a Quote' }).click();
+    await expect(page).toHaveURL(new RegExp(`service=short-form-video-editing&tier=${id}`));
+    await expect(page.locator('input[data-slug="short-form-video-editing"]')).toBeChecked();
+    await expect(page.locator('input[name="tier"]')).toHaveValue(id);
   });
 
-  test('Automation shows one custom package that opens a quote request', async ({ page }) => {
+  test('Automation shows 2 paths and 2 packages: Custom and AI Lead Engine', async ({ page }) => {
     await skipCookies(page);
     await page.goto('/services/ai-automation/');
+    await expect(page.locator('#paths .path')).toHaveCount(2);
     const tiers = page.locator('#pricing .tier');
-    await expect(tiers).toHaveCount(1);
+    await expect(tiers).toHaveCount(2);
     await expect(tiers.locator('.badge')).toHaveCount(0);
     expect(await page.locator('#pricing').innerText()).not.toMatch(/\$\d/);
-    await tiers.getByRole('link', { name: 'Get a Quote' }).click();
+    await page.locator('#paths').getByRole('link', { name: 'See the Package' }).click();
+    await expect(page.locator('#ai-lead-engine')).toBeInViewport();
+    await tiers.first().getByRole('link', { name: 'Get a Quote' }).click();
     await expect(page).toHaveURL(/service=ai-automation&tier=custom/);
+    await page.goto('/services/ai-automation/');
+    await page.locator('#paths').getByRole('link', { name: 'Get Started' }).click();
+    await expect(page).toHaveURL(/service=ai-automation&tier=ai-lead-engine/);
+    await expect(page.locator('#f-details')).toHaveValue(/AI Lead Engine/);
   });
 
   test('Work page lists the ads and each opens with video and screenshots', async ({ page }) => {
