@@ -291,17 +291,3 @@ test('header pins to the top after scrolling, on desktop and phone', async ({ pa
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(head).not.toHaveClass(/stuck/);
 });
-
-test('services are shown in 3 groups that link to the 5 service pages', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('oz-cookie-choice', 'decline'));
-  await page.goto('/');
-  const groups = page.locator('.grp-row .grp');
-  await expect(groups).toHaveCount(3);
-  await expect(groups.nth(0).locator('h3')).toHaveText('Ads & Creative Production');
-  await expect(groups.nth(1).locator('h3')).toHaveText('Websites & Digital Experiences');
-  await expect(groups.nth(2).locator('h3')).toHaveText('Lead Generation & AI Automation');
-  await groups.nth(2).getByRole('link', { name: /Explore Growth Services/ }).click();
-  await expect(page).toHaveURL(/\/services\/?#growth/);
-  for (const id of ['creative', 'web', 'growth']) await expect(page.locator(`#${id}`)).toBeVisible();
-  await expect(page.locator('#growth .sv')).toHaveCount(2);
-});

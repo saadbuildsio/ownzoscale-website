@@ -238,26 +238,6 @@
 .pnote p,.pnote li{color:var(--text2);font-size:.92rem;line-height:1.6}
 .pnote ul{margin:0;padding-left:18px;display:grid;gap:6px}
 .terms-list{max-width:860px;margin:0 auto;padding-left:20px;display:grid;gap:8px;color:var(--text2)}
-/* Three service groups (2026-12-17) */
-.grp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:-8px;position:relative;z-index:2}
-.grp{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px -28px rgba(11,16,32,.35)}
-.grp-top{display:flex;justify-content:space-between;align-items:center}
-.grp .ic{width:46px;height:46px;border-radius:13px;background:rgba(45,91,255,.08);color:var(--cobalt);display:grid;place-items:center}
-.grp .ic svg{width:24px;height:24px}
-.grp-num{font-family:var(--f-head);font-weight:800;font-size:1.05rem;color:var(--cobalt);letter-spacing:.02em}
-.grp h3{font-size:1.18rem;line-height:1.3;font-weight:800}
-.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.grp li a{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;color:var(--text2);line-height:1.45}
-.grp li a:hover{color:var(--cobalt)}
-.grp li svg{width:15px;height:15px;color:var(--cobalt);flex:none;margin-top:3px}
-.grp .more{margin-top:auto;padding-top:6px;font-size:.9rem;font-weight:700;color:var(--cobalt);display:inline-flex;gap:6px;align-items:center}
-.grp .more svg{width:15px;height:15px}
-@media (max-width:900px){.grp-row{grid-template-columns:1fr}}
-.grp-sec{scroll-margin-top:70px}
-.grp-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:26px}
-.grp-head .grp-num{font-size:2.4rem;line-height:1;opacity:1}
-.grp-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:12px}
-.sv-top .sv-name{font-size:1.35rem;font-weight:800;line-height:1.2}
 .rf-plan{max-width:520px;margin:0 auto;border-radius:22px;padding:34px 30px;display:grid;gap:12px}
 .rf-plan ul{list-style:none;padding:0;margin:6px 0;display:grid;gap:9px}
 .rf-plan li{display:flex;gap:9px;align-items:flex-start}
