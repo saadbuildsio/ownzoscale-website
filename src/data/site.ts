@@ -7,7 +7,7 @@ export const site = {
   whatsappNumber: '923110020911',
   whatsappMessage:
     "Hi OwnzoScale, I found you through your website. I'd like to discuss a project for my business. Here's what I need: ",
-  location: 'Based in Pakistan',
+  location: 'Working with businesses worldwide, fully online',
   // Paste the Google Analytics 4 ID (looks like G-XXXXXXXXXX) here. Empty = analytics off.
   gaId: '',
   // Social links: add the full URL to show the icon in the footer. Empty = hidden.
