@@ -10,7 +10,7 @@ export const tierLabel = (tier) =>
     .replace(/[^a-z0-9-]/g, '')
     .split('-')
     .filter(Boolean)
-    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .map((w) => (w === 'ai' ? 'AI' : w[0].toUpperCase() + w.slice(1)))
     .join(' ');
 
 export const tierMessage = (tier) => {

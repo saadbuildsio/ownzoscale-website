@@ -55,7 +55,7 @@ test.describe('enquiry form', () => {
     await page.fill('#f-web', 'example.com');
     const form = page.locator('form[name="enquiry"]');
     await form.getByText('AI Ads & Creative Production').click();
-    await form.getByText('Lead Generation', { exact: true }).click();
+    await form.getByText('AI Automation & Agents', { exact: true }).click();
     await page.selectOption('#f-budget', '$1,000–$2,500');
     await form.getByText('WhatsApp', { exact: true }).click();
     await page.fill('#f-details', 'We sell skincare and need ads.');
@@ -67,7 +67,7 @@ test.describe('enquiry form', () => {
     expect(d.get('name')).toBe('Test Person');
     expect(d.get('email')).toBe('test@example.com');
     expect(d.get('business')).toBe('Test & Co');
-    expect(d.get('services')).toBe('AI Ads & Creative Production, Lead Generation');
+    expect(d.get('services')).toBe('AI Ads & Creative Production, AI Automation & Agents');
     expect(d.get('budget')).toBe('$1,000–$2,500');
     expect(d.get('contact_preference')).toBe('WhatsApp');
     expect(d.get('bot-field')).toBe('');

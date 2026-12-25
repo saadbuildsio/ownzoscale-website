@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { services } from '../../src/data/services';
+import { services, activeServices } from '../../src/data/services';
 import { pricing } from '../../src/data/pricing';
 import { servicePages } from '../../src/data/serviceContent';
 import { site, whatsappLink, terms } from '../../src/data/site';
@@ -11,17 +11,19 @@ describe('services', () => {
   it('are the 5 approved services in the approved order', () => {
     expect(services.map((s) => s.slug)).toEqual(['ai-ads', 'short-form-video-editing', 'ai-automation', 'lead-generation', 'website-development']);
   });
+  it('only AI Ads, Video Editing and Automation are shown for now (2026-12-25)', () => {
+    expect(activeServices.map((s) => s.slug)).toEqual(['ai-ads', 'short-form-video-editing', 'ai-automation']);
+  });
   it('no service is marked flagship (all services equal)', () => expect(services.filter((s: any) => s.flagship)).toEqual([]));
   it('every icon exists', () => services.forEach((s) => expect(icons).toHaveProperty(s.icon)));
 });
 
 describe('pricing', () => {
   it('has a price set for every service', () => expect([...new Set(pricing.map((p) => p.service))].sort()).toEqual(services.map((s) => s.slug).sort()));
-  it('Automation shows one custom package only', () => {
+  it('Automation has two single-card sets: Custom Automation and AI Lead Engine', () => {
     const a = pricing.filter((p) => p.service === 'ai-automation');
-    expect(a).toHaveLength(1);
-    expect(a[0].tiers).toHaveLength(1);
-    expect(a[0].tiers[0].recommended).toBeFalsy();
+    expect(a.map((x) => x.label)).toEqual(['Custom Automation', 'AI Lead Engine']);
+    a.forEach((x) => { expect(x.tiers).toHaveLength(1); expect(x.tiers[0].recommended).toBeFalsy(); });
   });
   it.each(pricing.filter((p) => p.service !== 'ai-automation').map((p) => [p.service, p]))('%s has 3 tiers with only the middle one Most Popular', (_, p: any) => {
     expect(p.tiers).toHaveLength(3);

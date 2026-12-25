@@ -185,7 +185,8 @@ export const pricing: PriceSet[] = [
   },
   {
     "service": "ai-automation",
-    "label": "Automation",
+    "label": "Custom Automation",
+    "title": "Custom AI Agent or Automation",
     "tiers": [
       {
         "id": "custom",
@@ -216,6 +217,36 @@ export const pricing: PriceSet[] = [
       {
         "title": "Payment and ongoing costs",
         "text": "Setup is a one-time project fee, with 50% due to begin and 50% due at launch, unless the quotation states otherwise. Optional monthly maintenance covers the agreed monitoring, fixes, updates and support. Software subscriptions, messaging charges, AI usage and other third-party costs are paid by the client through their own accounts. These costs and dependencies are explained before the project starts."
+      }
+    ]
+  },
+  {
+    "id": "ai-lead-engine",
+    "service": "ai-automation",
+    "label": "AI Lead Engine",
+    "title": "AI Lead Engine",
+    "tiers": [
+      {
+        "id": "ai-lead-engine",
+        "name": "AI Lead Engine",
+        "per": "/month",
+        "bestFor": "For businesses that want a steady flow of leads, with every lead called back in minutes and booked in automatically.",
+        "includes": [
+          "Meta and/or Google ads setup and weekly management",
+          "Lead form or simple quote page",
+          "AI voice agent calls every new lead within minutes",
+          "Qualifying questions and appointment booking",
+          "Automatic follow-up calls and messages if there is no answer",
+          "Appointment confirmations and reminders",
+          "Every lead and call result saved to your CRM",
+          "Monthly report: leads, calls and bookings"
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "title": "Good to know",
+        "text": "Ad spend is paid by the client directly to Meta or Google. Phone number, calling and AI usage costs are confirmed in the quotation. The AI only calls people who submitted the business's form or asked to be contacted. Lead and booking numbers are not guaranteed."
       }
     ]
   },
@@ -344,5 +375,7 @@ export const pricing: PriceSet[] = [
 
 export const generalTerms = ["Every project receives a written quotation defining deliverables, price, timeline and payment milestones before work begins.", "Work outside the agreed scope, including additional deliverables or major changes in direction, may require a separate quote.", "The client is responsible for providing accurate business information, required assets, approvals and platform access on time.", "Delivery timelines depend on receiving the required materials, access and feedback.", "Any usage rights, ownership transfer and third-party asset restrictions are confirmed in the project quotation.", "No advertising result, lead volume, sales figure or business outcome is guaranteed."];
 export const priceFor = (slug: string) => pricing.find((p) => p.service === slug)!;
+// Price sets for services shown on the site (hidden services keep their sets for later).
+export const visiblePricing = (active: string[]) => pricing.filter((p) => active.includes(p.service));
 export const pricesFor = (slug: string) => pricing.filter((p) => p.service === slug);
 export const setId = (p: PriceSet) => p.id || p.service;

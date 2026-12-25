@@ -41,6 +41,27 @@
   to = "/contact"
   status = 301
 
+# Hidden services (2026-12-25): pages kept in the code, brought back later. Temporary redirects.
+[[redirects]]
+  from = "/services/lead-generation/*"
+  to = "/services/ai-automation/"
+  status = 302
+
+[[redirects]]
+  from = "/services/lead-generation"
+  to = "/services/ai-automation/"
+  status = 302
+
+[[redirects]]
+  from = "/services/website-development/*"
+  to = "/services/"
+  status = 302
+
+[[redirects]]
+  from = "/services/website-development"
+  to = "/services/"
+  status = 302
+
 # Sends the branded enquiry email (netlify/functions/submission-created.mjs)
 [functions]
   directory = "netlify/functions"
