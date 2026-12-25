@@ -1,0 +1,13 @@
+# OwnzoScale
+
+> OwnzoScale is an AI creative and growth agency. We help businesses get more customers with AI video ads, short-form video editing, and AI agents and automations. We work with businesses in any country, fully online.
+
+## Services
+- [AI Ads & Creative Production](https://ownzoscale.com/services/ai-ads/): AI product commercials, UGC-style video ads, cinematic brand commercials and static/carousel ads, without a film shoot.
+- [Short-Form Video Editing](https://ownzoscale.com/services/short-form-video-editing/): raw footage edited into Reels, TikToks and YouTube Shorts with captions, sound and motion graphics. Monthly plans.
+- [AI Automation & Agents](https://ownzoscale.com/services/ai-automation/): two options. 1) Custom AI agents and automations (AI receptionists, missed-call callback, WhatsApp/website assistants, bookings, CRM workflows). 2) AI Lead Engine, a monthly package: we run Meta and Google ads, and an AI voice agent calls every new lead within minutes, books or confirms the appointment, follows up if there is no answer, and saves everything to the CRM.
+
+## Good to know
+- Packages are listed without prices; every client gets a fixed quote before work starts: https://ownzoscale.com/pricing/
+- Contact: https://ownzoscale.com/contact/ or ownzoscale@gmail.com
+- OwnzoScale does not currently offer website development or standalone lead generation campaigns.
