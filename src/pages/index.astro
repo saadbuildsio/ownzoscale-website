@@ -5,6 +5,16 @@ import Icon from '../components/Icon.astro';
 import CTABox from '../components/CTABox.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { activeServices as services } from '../data/services';
+import { site } from '../data/site';
+// Tells Google (and AI search) exactly what OwnzoScale offers right now.
+const orgLd = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'OwnzoScale', url: site.url,
+  logo: 'https://ownzoscale.com/android-chrome-512.png', image: 'https://ownzoscale.com/og-default.png',
+  description: 'OwnzoScale is an AI creative and growth agency. We make AI video ads, edit short-form videos (Reels, TikToks, Shorts) and build AI agents and automations, including the AI Lead Engine: we run your ads and an AI voice agent calls every new lead back to book appointments.',
+  slogan: site.tagline, email: site.email, founder: { '@type': 'Person', name: 'Saad' }, areaServed: 'Worldwide',
+  knowsAbout: ['AI video ads', 'AI product commercials', 'UGC-style video ads', 'Short-form video editing', 'AI automation', 'AI agents', 'AI voice agents', 'WhatsApp AI assistants', 'Lead follow-up automation'],
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services', itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.short, url: `${site.url}/services/${s.slug}/` } })) },
+};
 
 const steps = [
   { icon: 'talk', title: 'Tell us about your business', text: "Share what's working and what isn't." },
@@ -31,7 +41,7 @@ const faqs = [
   description="OwnzoScale makes AI video ads, edits short-form videos and builds AI agents and automations for businesses that want more customers."
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'OwnzoScale', url: 'https://ownzoscale.com', logo: 'https://ownzoscale.com/android-chrome-512.png', slogan: 'We build what your business actually needs.', founder: { '@type': 'Person', name: 'Saad' } })} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
   </Fragment>
   <div slot="hero" class="wrap hero-grid">
     <div>
