@@ -11,7 +11,7 @@ export type ServicePageContent = {
   primary: Btn;
   secondary: Btn;
   formats?: string[];
-  paths?: { heading: string; intro: string; list: { tag: string; title: string; text: string; points: string[]; primary: Btn; secondary: Btn }[] };
+  paths?: { heading: string; intro: string; list: { tag: string; title: string; text: string; points: string[]; btn: Btn }[] };
   visual: { tag: { title: string; sub: string }; cards: { kind: 'edit' | 'chat' | 'bars'; title: string; sub: string }[]; label: string };
   problem: { heading: string; paras: string[] };
   compare?: { cols: [string, string]; rows: [string, string, string][] };
@@ -111,8 +111,8 @@ export const servicePages: ServicePageContent[] = [
     primary: contact('Discuss Your Project', 'ai-automation'),
     secondary: { label: 'Which One Do I Need?', href: '#paths' },
     paths: { heading: 'Which one do you need?', intro: 'Pick the option that sounds like your business. Not sure? Tell us and we will point you to the right one.', list: [
-      { tag: 'Custom quote', title: 'Custom AI Agent or Automation', text: 'You know what you want automated. We build it around your business.', points: ['Missed-call callback and AI receptionist', 'WhatsApp, Instagram and website assistants', 'Bookings, reminders and follow-ups', 'CRM updates, reports and admin workflows'], primary: { label: 'Get a Custom Quote', href: '/contact?service=ai-automation&tier=custom' }, secondary: { label: 'See What Is Included', href: '#ai-automation' } },
-      { tag: 'Monthly package', title: 'AI Lead Engine', text: 'You want more customers. We bring in the leads and our AI calls every one back.', points: ['We run your Meta and Google ads', 'Our AI voice agent calls each new lead within minutes', 'It qualifies them and books or confirms the appointment', 'Automatic follow-up if they do not answer, all saved to your CRM'], primary: { label: 'See the Package', href: '#ai-lead-engine' }, secondary: { label: 'Get Started', href: '/contact?service=ai-automation&tier=ai-lead-engine' } },
+      { tag: 'Custom quote', title: 'Custom AI Agent or Automation', text: 'You know what you want automated. We build it around your business.', points: ['Missed-call callback and AI receptionist', 'WhatsApp, Instagram and website assistants', 'Bookings, reminders and follow-ups', 'CRM updates, reports and admin workflows'], btn: { label: "See What's Included", href: '#ai-automation' } },
+      { tag: 'Monthly package', title: 'AI Lead Engine', text: 'You want more customers. We bring in the leads and our AI calls every one back.', points: ['We run your Meta and Google ads', 'Our AI voice agent calls each new lead within minutes', 'It qualifies them and books or confirms the appointment', 'Automatic follow-up if they do not answer, all saved to your CRM'], btn: { label: "See What's Included", href: '#ai-lead-engine' } },
     ] },
     visual: { tag: { title: 'WhatsApp assistant', sub: 'Example conversation' }, cards: [{ kind: 'chat', title: 'Consultation booked', sub: 'Tue · 11:00 AM' }, { kind: 'edit', title: 'Lead added to CRM', sub: 'Name · Phone · Budget' }], label: 'Illustration of an AI assistant replying to an enquiry and booking an appointment' },
     problem: { heading: 'Every slow reply is a customer who might go elsewhere.', paras: ["Messages come in while you're with a client, driving, or asleep. By the time you reply, some people have already booked with someone else. And your team spends hours copying details between apps, sending reminders and answering the same questions.", 'Automation handles the repetitive part, so you and your team can focus on the work that needs a person.'] },
