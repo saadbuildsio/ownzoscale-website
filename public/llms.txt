@@ -10,4 +10,4 @@
 ## Good to know
 - Packages are listed without prices; every client gets a fixed quote before work starts: https://ownzoscale.com/pricing/
 - Contact: https://ownzoscale.com/contact/ or ownzoscale@gmail.com
-- OwnzoScale does not currently offer website development or standalone lead generation campaigns.
+- Ad campaigns and lead generation are offered as part of the AI Lead Engine (ads plus AI call-back and booking). Website development is not currently offered.
