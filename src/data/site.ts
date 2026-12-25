@@ -3,7 +3,7 @@ export const site = {
   name: 'OwnzoScale',
   url: 'https://ownzoscale.com',
   tagline: 'We build what your business actually needs.',
-  email: 'hello@ownzoscale.com',
+  email: 'ownzoscale@gmail.com', // temporary until a domain email is set up
   whatsappNumber: '923110020911',
   whatsappMessage:
     "Hi OwnzoScale, I found you through your website. I'd like to discuss a project for my business. Here's what I need: ",
