@@ -216,12 +216,13 @@ test.describe('page features', () => {
     await expect(tiers).toHaveCount(2);
     await expect(tiers.locator('.badge')).toHaveCount(0);
     expect(await page.locator('#pricing').innerText()).not.toMatch(/\$\d/);
-    await page.locator('#paths').getByRole('link', { name: 'See the Package' }).click();
+    await expect(page.locator('#paths .path-btns a')).toHaveCount(2);
+    await page.locator('#paths .path').nth(1).getByRole('link', { name: "See What's Included" }).click();
     await expect(page.locator('#ai-lead-engine')).toBeInViewport();
     await tiers.first().getByRole('link', { name: 'Get a Quote' }).click();
     await expect(page).toHaveURL(/service=ai-automation&tier=custom/);
     await page.goto('/services/ai-automation/');
-    await page.locator('#paths').getByRole('link', { name: 'Get Started' }).click();
+    await page.locator('#pricing .tier').nth(1).getByRole('link', { name: 'Get a Quote' }).click();
     await expect(page).toHaveURL(/service=ai-automation&tier=ai-lead-engine/);
     await expect(page.locator('#f-details')).toHaveValue(/AI Lead Engine/);
   });

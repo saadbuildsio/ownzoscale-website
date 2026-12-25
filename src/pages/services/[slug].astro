@@ -54,7 +54,7 @@ const serviceLd = {
           <h3><span class="path-n">{i + 1}</span>{x.title}</h3>
           <p>{x.text}</p>
           <ul>{x.points.map((pt) => <li><Icon name="check" /><span>{pt}</span></li>)}</ul>
-          <div class="path-btns"><a class="btn btn-p" href={x.primary.href}>{x.primary.label} <Icon name="arrow" /></a><a class="btn btn-s" href={x.secondary.href}>{x.secondary.label}</a></div>
+          <div class="path-btns"><a class="btn btn-p" href={x.btn.href}>{x.btn.label} <Icon name="arrow" /></a></div>
         </div>
       ))}</div>
     </div></section>
