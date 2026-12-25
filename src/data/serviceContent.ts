@@ -107,7 +107,7 @@ export const servicePages: ServicePageContent[] = [
     seoTitle: 'AI Receptionist, WhatsApp Assistant & Business Automation | OwnzoScale',
     description: 'AI assistants that answer enquiries on WhatsApp and your website, qualify leads and book appointments, plus CRM and workflow automation that saves your team time.',
     h1: ['Never leave an enquiry', 'waiting again.'],
-    sub: 'Two ways we help: custom AI agents and automations built around how your business works, or our done-for-you AI Lead Engine that brings in leads and calls every one back in minutes.',
+    sub: 'We set up AI assistants that reply to your customers in seconds, ask the right questions and book appointments, plus automations that take repetitive admin off your team. Want the leads too? Our AI Lead Engine brings them in and calls every one back.',
     primary: contact('Discuss Your Project', 'ai-automation'),
     secondary: { label: 'Which One Do I Need?', href: '#paths' },
     paths: { heading: 'Which one do you need?', intro: 'Pick the option that sounds like your business. Not sure? Tell us and we will point you to the right one.', list: [

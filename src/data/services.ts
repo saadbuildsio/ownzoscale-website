@@ -18,9 +18,9 @@ export const services: { slug: string; name: string; short: string; icon: string
   {
     slug: 'ai-automation',
     name: 'AI Automation & Agents',
-    short: 'Custom AI agents, plus a done-for-you AI Lead Engine.',
+    short: 'Reply, qualify and book leads, any time of day.',
     icon: 'auto',
-    subs: ['AI Lead Engine: ads + AI call-back', 'AI Voice Agents & Receptionists', 'WhatsApp & Website AI Assistants', 'CRM & Workflow Automation', 'Custom AI Automations'],
+    subs: ['AI Receptionists', 'WhatsApp & Website AI Assistants', 'Lead Qualification & Booking', 'CRM & Workflow Automation', 'Custom AI Automations', 'AI Lead Engine: ads + AI call-back'],
   },
   {
     slug: 'lead-generation',
