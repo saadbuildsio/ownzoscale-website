@@ -160,6 +160,9 @@ export function buildEmailHtml({ formName, data = {}, createdAt, siteUrl = 'http
     details = [
       row('Services', services.length ? pills(services) : '', { html: true }),
       row('Package', data.tier),
+      row('Sells', data.product),
+      row('One-time or ongoing', data.project_type),
+      row('Script', data.script),
       row('Budget', data.budget),
       row('Prefers', data.contact_preference),
     ].join('');
@@ -218,6 +221,9 @@ export function buildEmailText({ formName, data = {}, createdAt }) {
   } else {
     add('Services', splitList(data.services));
     add('Package', data.tier);
+    add('Sells', data.product);
+    add('One-time or ongoing', data.project_type);
+    add('Script', data.script);
     add('Budget', data.budget);
     add('Prefers', data.contact_preference);
     lines.push('', 'Project details:', clean(data.details));

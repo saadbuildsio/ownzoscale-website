@@ -8,6 +8,12 @@ if (form) {
   const svc = q.get('service');
   const tier = q.get('tier');
   if (svc) form.querySelectorAll('input[name="services"]').forEach((c) => { if (c.dataset.slug === svc) c.checked = true; });
+  // Extra questions that appear only when a matching service is ticked (e.g. AI Ads).
+  const syncExtra = () => form.querySelectorAll('[data-show-for]').forEach((box) => {
+    const on = !!form.querySelector(`input[name="services"][data-slug="${box.dataset.showFor}"]:checked`);
+    box.hidden = !on;
+    box.querySelectorAll('[data-req]').forEach((el) => { el.disabled = !on; el.required = on; if (!on) clearErr(el.closest('.field')); });
+  });
   if (tier && form.tier) {
     form.tier.value = tier;
     const d = form.querySelector('textarea[name="details"]');
@@ -52,6 +58,8 @@ if (form) {
       if (note) note.textContent = requiredFor(el.dataset.requiredFor, r.value) ? '(needed for this option)' : '(optional)';
     });
   }));
+  syncExtra();
+  form.querySelectorAll('input[name="services"]').forEach((c) => c.addEventListener('change', syncExtra));
   form.addEventListener('change', (e) => { const f = e.target.closest('.field'); if (f?.classList.contains('bad')) clearErr(f); });
   form.addEventListener('input', (e) => { const f = e.target.closest('.field'); if (f?.classList.contains('bad')) clearErr(f); });
 

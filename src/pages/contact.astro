@@ -39,6 +39,17 @@ const budgets = ['Under $500', '$500–$1,000', '$1,000–$2,500', '$2,500–$5,
         </div>
       </fieldset>
 
+      <div class="ads-q" data-show-for="ai-ads" hidden>
+        <p class="ads-q-h">A few quick questions about your ad</p>
+        <div class="field"><label for="f-sell">What do you sell?</label><input id="f-sell" name="product" type="text" placeholder="e.g. vitamin C serum" data-req data-msg="Please tell us what you sell." disabled /></div>
+        <div class="row2">
+          <div class="field"><label for="f-freq">One-time or ongoing?</label>
+            <select id="f-freq" name="project_type" data-req data-msg="Please choose one." disabled><option value="">Choose one</option><option>One-time project</option><option>Ongoing (every month)</option></select></div>
+          <div class="field"><label for="f-script">Do you have a script?</label>
+            <select id="f-script" name="script" data-req data-msg="Please choose one." disabled><option value="">Choose one</option><option>Yes, I have my own script</option><option>No, I need help with it</option></select></div>
+        </div>
+      </div>
+
       <div class="row2">
         <div class="field"><label for="f-budget">Rough budget (USD) <span class="opt">(optional)</span></label>
           <select id="f-budget" name="budget"><option value="">Choose one</option>{budgets.map((b) => <option>{b}</option>)}</select></div>

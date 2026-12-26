@@ -9,6 +9,9 @@ const enquiry = {
   website: 'bloombakery.com',
   services: 'AI Ads & Creative Production, Website Development & Landing Pages',
   tier: 'Growth',
+  product: 'Birthday cakes',
+  project_type: 'Ongoing (every month)',
+  script: 'No, I need help with it',
   budget: '$1,000–$2,500',
   contact_preference: 'WhatsApp',
   details: 'We need ads for our new cakes.\nLaunch is next month.',
@@ -49,7 +52,7 @@ describe('enquiry email', () => {
   it('shows the brand header, badge and every answer', () => {
     expect(html).toContain('New enquiry');
     expect(html).toContain('#0B1020');
-    for (const v of ['Ayesha Khan', 'Bloom Bakery', 'Growth', 'WhatsApp']) expect(html).toContain(v);
+    for (const v of ['Ayesha Khan', 'Bloom Bakery', 'Growth', 'WhatsApp', 'Birthday cakes', 'Ongoing (every month)', 'No, I need help with it']) expect(html).toContain(v);
     expect(html).toContain('AI Ads &amp; Creative Production');
     expect(html).toContain('Website Development &amp; Landing Pages');
   });
