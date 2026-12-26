@@ -56,6 +56,9 @@ test.describe('enquiry form', () => {
     const form = page.locator('form[name="enquiry"]');
     await form.getByText('AI Ads & Creative Production').click();
     await form.getByText('AI Automation & Agents', { exact: true }).click();
+    await page.fill('#f-sell', 'Vitamin C serum');
+    await page.selectOption('#f-freq', 'Ongoing (every month)');
+    await page.selectOption('#f-script', 'No, I need help with it');
     await page.selectOption('#f-budget', '$1,000–$2,500');
     await form.getByText('WhatsApp', { exact: true }).click();
     await page.fill('#f-details', 'We sell skincare and need ads.');
@@ -68,6 +71,9 @@ test.describe('enquiry form', () => {
     expect(d.get('email')).toBe('test@example.com');
     expect(d.get('business')).toBe('Test & Co');
     expect(d.get('services')).toBe('AI Ads & Creative Production, AI Automation & Agents');
+    expect(d.get('product')).toBe('Vitamin C serum');
+    expect(d.get('project_type')).toBe('Ongoing (every month)');
+    expect(d.get('script')).toBe('No, I need help with it');
     expect(d.get('budget')).toBe('$1,000–$2,500');
     expect(d.get('contact_preference')).toBe('WhatsApp');
     expect(d.get('bot-field')).toBe('');
@@ -115,10 +121,38 @@ test.describe('no separate consultation booking', () => {
     await page.fill('#f-email', 'test@example.com');
     await page.fill('#f-phone', '+44 7700 900123');
     await page.fill('#f-biz', 'Biz');
-    await page.locator('input[name="services"]').first().check();
+    await page.locator('input[name="services"][data-slug="short-form-video-editing"]').check();
     await page.fill('#f-details', 'Need help with ads');
     await page.getByRole('button', { name: /Send My Enquiry/ }).click();
     await expect(page).toHaveURL(/\/thank-you/);
     expect(sent[0].get('phone')).toBe('+44 7700 900123');
+  });
+
+  test('AI Ads questions show only when AI Ads is ticked, and are required then', async ({ page }) => {
+    const sent = await catchPost(page);
+    await page.goto('/contact/');
+    const box = page.locator('.ads-q');
+    await expect(box).toBeHidden();
+    await page.fill('#f-name', 'Test');
+    await page.fill('#f-email', 'test@example.com');
+    await page.fill('#f-biz', 'Biz');
+    await page.fill('#f-details', 'Need ads');
+    await page.locator('input[data-slug="ai-ads"]').check();
+    await expect(box).toBeVisible();
+    await page.getByRole('button', { name: /Send My Enquiry/ }).click();
+    await expect(page.getByText('Please tell us what you sell.')).toBeVisible();
+    expect(sent).toHaveLength(0);
+    await page.locator('input[data-slug="ai-ads"]').uncheck();
+    await expect(box).toBeHidden();
+    await page.locator('input[data-slug="short-form-video-editing"]').check();
+    await page.getByRole('button', { name: /Send My Enquiry/ }).click();
+    await expect(page).toHaveURL(/\/thank-you/);
+    expect(sent[0].get('product')).toBeNull();
+  });
+
+  test('AI Ads link opens the form with the AI Ads questions showing', async ({ page }) => {
+    await page.goto('/contact/?service=ai-ads');
+    await expect(page.locator('.ads-q')).toBeVisible();
+    await expect(page.locator('#f-script option')).toHaveText(['Choose one', 'Yes, I have my own script', 'No, I need help with it']);
   });
 });
